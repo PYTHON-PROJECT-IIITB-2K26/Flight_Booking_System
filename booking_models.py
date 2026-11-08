@@ -8,9 +8,7 @@ class passengercategory(str, Enum):  # Define an enumeration for passenger categ
     STUDENT = "Student"
 
 
-class baggagetype(str, Enum):  # Define an enumeration for baggage types
-    STANDARD = "15+7 KG"
-    EXTRA = "25+7 KG"
+
 
 
 class seattype(str, Enum):  # Define an enumeration for seat types
@@ -24,7 +22,7 @@ class flightsearchrequest(BaseModel):  # Define a Pydantic model for flight sear
     departure_date: str = Field(..., description="The departure date in YYYY-MM-DD format")  # The departure date
     num_passengers: int = Field(..., description="The number of passengers")  # The number of passengers
     category:passengercategory=Field(passengercategory.NORMAL, description="The passenger category")  # The passenger category
-    baggage: baggagetype = Field(baggagetype.STANDARD, description="The baggage type")  # The baggage type
+   
     seat: seattype = Field(seattype.ECONOMY, description="The seat type")  # The seat type
 
 
@@ -54,4 +52,9 @@ class searchresponse(BaseModel):  # Define a Pydantic model for search responses
     passengers_searched:int
     total_flights_found:int
     flights: list[flightcarddisplay]  # A list of flight card displays representing the available flights that match the search criteria
+    @computed_field
+    def baggage_allowance(allowed_weight:str):
+        if allowed_weight.passangercategory.lower() == "student"
+        return " 25 + 7 kgs"
+    return "15 + 7 kgs"
    
