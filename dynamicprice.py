@@ -1,6 +1,6 @@
 from datetime import datetime
 
-def calculate_flight_price(flight_date_str, booking_date_str, base_price, is_student=False):
+def calculate_flight_price(flight_date_str, booking_date_str, base_price, is_student=False, is_business=False):
     """
     Calculates dynamic flight pricing based on predefined business rules.
     
@@ -61,7 +61,9 @@ def calculate_flight_price(flight_date_str, booking_date_str, base_price, is_stu
     # 7. Apply Student Rule
     if is_student:
         multiplier *= 1.05
-        
+
+    if is_business:
+        multiplier *= 2.5
     # Calculate the final price
     final_price = base_price * multiplier
     
