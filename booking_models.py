@@ -44,6 +44,7 @@ class flightcarddisplay(BaseModel):  # Define a Pydantic model for flight card d
     baggage_type_selected:str
     seat_type_selected:str
     layover: str
+    duration: str
 
 
 class searchresponse(BaseModel):  # Define a Pydantic model for search responses
