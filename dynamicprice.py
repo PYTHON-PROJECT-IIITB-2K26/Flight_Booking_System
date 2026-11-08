@@ -43,8 +43,10 @@ def calculate_flight_price(flight_date_str, booking_date_str, base_price, is_stu
     multiplier = 1.0
     
     # 5. Apply the Weekend or Festive Rule
-    # Rule: "Both weekend and festive: Give festive priority"
-    if is_festive:
+
+    if is_festive and is_weekend:
+        multiplier *= 1.75
+    elif is_festive:
         multiplier *= 1.5
     elif is_weekend:
         multiplier *= 1.3
