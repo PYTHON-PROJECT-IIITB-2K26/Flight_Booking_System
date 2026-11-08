@@ -1,0 +1,37 @@
+[
+    {
+        "username": "flight_admin",
+        "password": "AdminSecurePassword@123",
+        "security_question": "Admin clearance code",
+        "security_answer": "alpha-tango",
+        "role": "admin"
+    },
+    {
+        "username": "maitrikgosaliya",
+        "password": "hgihdih@123A",
+        "security_question": "my place of birth",
+        "security_answer": "ahmedabad",
+        "role": "user"
+    },
+    {
+        "username": "vanshjain",
+        "password": "12345@ABCd",
+        "security_question": "What was your first pet's name?",
+        "security_answer": "harshul",
+        "role": "user"
+    },
+    {
+        "username": "hrishitpatel",
+        "password": "Aryan@123",
+        "security_question": "What was your first pet's name?",
+        "security_answer": "priyan",
+        "role": "user"
+    },
+    {
+        "username": "aryan_rathod",
+        "password": "priyanNimotiGAnd@123",
+        "security_question": "What was your first pet's name?",
+        "security_answer": "babu",
+        "role": "user"
+    }
+]
