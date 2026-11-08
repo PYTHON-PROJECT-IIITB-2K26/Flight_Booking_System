@@ -1,47 +1,141 @@
+
 """
-main.py  -  Flight Booking API  (a COMPLETE small project)
-================================================================
+main.py  -  SkyBook Flight Booking API
+========================================
+
 WHAT THIS PROGRAM IS
-    A worked example of what a finished group project looks like. It has:
-      * three kinds of data (MODELS):  books, members, loans
-      * two ROLES:                      librarian and member
-      * business RULES:                 borrow limit, loan period, fines
-      * data that SURVIVES a restart:   three JSON files, no database
-    Everything in it uses ideas from our classes: dictionaries, lists, loops,
-    functions, API endpoints, Pydantic models, status codes and file handling.
+    A small flight booking and cancellation API inspired by
+    online flight booking platforms.
+
+    The project allows users to:
+      * Register and manage their profiles.
+      * Search for available flights.
+      * Check flight availability and fares.
+      * Book flight tickets.
+      * Make simulated (mock) payments.
+      * View and cancel their bookings.
+
+    The project uses:
+      * Python dictionaries and lists to store information.
+      * Pydantic models for input validation.
+      * FastAPI to create API endpoints.
+      * JSON files for permanent data storage.
+      * Helper functions to implement business rules.
+
+    DATA MODELS
+      * City       - stores city and airport information.
+      * User       - stores passenger information.
+      * Flight     - stores flight details and availability.
+      * Booking    - connects a user with a flight.
+      * Payment    - stores simulated payment transactions.
+
+    USER INFORMATION
+      Each user has:
+        id, name, email, age, gender
+
+      The user ID is generated automatically.
+      Email addresses must be unique.
 
 HOW TO RUN IT
-    1. Install once:      pip install "fastapi==0.115.6" "uvicorn==0.34.0"
-    2. Start the server:  uvicorn main:app --reload
-    3. Open:              http://127.0.0.1:8000/docs
-    4. The first start creates books.json, members.json and loans.json next to
-       this file. To start again from scratch: stop the server, delete the
-       three files, start the server.
+    1. Create and activate a virtual environment:
+           python3 -m venv .venv
+           source .venv/bin/activate
+           pip install fastapi
+           pip install uvicorn
+           pip instll pydantic[email]
 
-HOW THE ROLES WORK (a simple stand-in for a real login)
-    Every request may carry a HEADER named X-Role. Its value is either
-        librarian   (runs the library: books, members, reports)
-        member      (borrows and returns books)
-    In /docs, every endpoint that needs a role shows an "x-role" box. Type the
-    role there. Real systems use passwords and tokens; here the header keeps the
-    idea simple.
-        no header, or an unknown role  ->  401 (we do not know who you are)
-        a known role that is not allowed -> 403 (we know you, but you may not)
+    2. Start the server:
+           uvicorn main:app --reload
 
-THE RULES OF THIS LIBRARY
-    * A passenger cannot book a flight whose departure date is in the past.
-    * A passenger cannot book more seats than the flight has available.
-    * A passenger cannot book more than 6 seats in one booking.
-    * A passenger cannot hold two active bookings for the same flight.
+    3. Open the API documentation:
+           http://127.0.0.1:8000/docs
+
+    54 The first start creates the required JSON files
+       inside the data folder if they do not exist.
+
+    5. To start with fresh data, stop the server, delete
+       the JSON files and start the server again.
+
+HOW THE ROLES WORK
+    The API uses a simple HEADER named X-Role to simulate
+    user authorization.
+
+    The supported roles are:
+
+        public      - can access public flight information.
+        passenger   - can manage their own profile and bookings.
+        admin       - can manage flights and access admin reports.
+
+    Protected requests may also use X-User-ID to identify
+    the passenger whose data is being accessed.
+
+    This is a simple demonstration of authorization.
+    It is NOT a real login or authentication system.
+
+    STATUS CODES:
+        401 - Missing or invalid role information.
+        403 - The role does not have permission.
+        404 - Requested user, flight or booking not found.
+        409 - A business rule prevents the operation.
+        422 - Invalid input data.
+
+THE RULES
+    * A passenger cannot book a flight in the past.
+    * A passenger cannot book more seats than are available.
+    * A passenger can book at most 6 seats in one booking.
+    * A passenger cannot create duplicate active bookings
+      for the same flight.
+    * A cancelled booking cannot be cancelled again.
     * A booking cannot be cancelled on or after its departure date.
     * A flight with confirmed bookings cannot be deleted.
-    * A passenger can only view or cancel their own bookings.
+    * A user cannot register with an email already in use.
+    * A passenger cannot access another passenger's private data.
+    * A booking cannot receive a second successful payment.
+
+FARE AND PAYMENT SYSTEM
+    Flight fares are calculated using simulated pricing rules:
+      * Weekend surcharge.
+      * Festive date surcharge.
+      * Last-minute booking surcharge.
+      * Low seat availability surcharge.
+
+    Cancellation fees depend on the number of days remaining
+    before departure.
+
+    Payments are simulated using mock transaction records.
+    No real money is transferred and no payment gateway
+    or banking service is connected.
+
+JSON DATA STORAGE
+    The project stores its data in JSON files:
+
+        cities.json
+        users.json
+        flights.json
+        bookings.json
+        payments.json
+
+    The JSON files preserve information when the server
+    is stopped and restarted.
 
 TESTING HELP
-    Some endpoints accept an optional ?today=YYYY-MM-DD. It makes the server
-    PRETEND that today is that date, so that you can test late returns and
-    overdue loans without waiting 15 days.
+    All endpoints can be tested through the interactive
+    Swagger documentation at /docs.
+
+    Test cases cover:
+      * Valid and invalid user registration.
+      * User profile updates and access restrictions.
+      * Flight search and availability.
+      * Fare calculations.
+      * Booking creation and cancellation.
+      * Successful and failed mock payments.
+      * JSON data persistence.
+      * Invalid requests and business rule violations.
+
+    This project is intended for learning and demonstration.
+    It does not connect to real airlines or payment services.
 """
+
 import json
 import os
 from datetime import date, timedelta, datetime
@@ -58,11 +152,18 @@ app = FastAPI(
 
 # =====================================================================
 # SECTION 1 - SETTINGS
-# Rules that may change live in ONE place, as named constants.
+# All constants, application settings and JSON file paths are defined
+# here. Rules that may change should be stored as named constants.
 # =====================================================================
+
+
 
 # =====================================================================
 # SECTION 2 - STORAGE
+# Functions for reading and writing data from JSON files.
+# load_data() loads information into Python lists.
+# save_data() saves updated information back into JSON files.
+# next_id() generates unique IDs for new records.
 # =====================================================================
 
 DATA_FOLDER = os.environ.get("FLIGHT_DATA", os.path.dirname(os.path.abspath(__file__)))
@@ -73,9 +174,7 @@ BOOKINGS_FILE = os.path.join(DATA_FOLDER, "bookings.json")
 PAYMENTS_FILE = os.path.join(DATA_FOLDER, "payments.json")
 
 STARTER_FLIGHTS = []
-STARTER_USERS = [
-    {"id": 1, "name": "Sarthak Modi", "age": 18, "gender": "male", "email": "sarthakmodi333@gmail.com"}
-]
+STARTER_USERS = []
 STARTER_CITIES = []
 STARTER_BOOKINGS = []
 STARTER_PAYMENTS = []
@@ -111,7 +210,10 @@ bookings = load_data(BOOKINGS_FILE, STARTER_BOOKINGS)
 payments = load_data(PAYMENTS_FILE, STARTER_PAYMENTS)
 
 # =====================================================================
-# SECTION 3 - MODELS (Pydantic)
+# SECTION 3 - MODELS
+# Pydantic classes define the structure and validation rules for
+# incoming requests and outgoing API responses.
+# Models include City, User, Flight, Booking and Payment.
 # =====================================================================
 
 # PART A: USER MODEL
@@ -171,7 +273,10 @@ class PaymentResponse(BaseModel):
     created_at: str
 
 # =====================================================================
-# SECTION 4 - HELPER FUNCTIONS
+# SECTION 4 - HELPERS
+# Reusable functions for finding records, checking user roles,
+# verifying ownership, calculating fares, checking availability
+# and applying booking, cancellation and payment rules.
 # =====================================================================
 
 def find_user(user_id):
@@ -227,13 +332,22 @@ def successful_payment_exists(booking_id):
     return False
 
 # =====================================================================
-# SECTION 5 - ENDPOINTS
+# SECTION 5 - API ENDPOINTS
+# All FastAPI routes are defined here.
+# Each endpoint receives requests, validates input, applies
+# business rules, updates data and returns an appropriate response.
 # =====================================================================
+
 
 @app.get("/health", tags=["system"], summary="Is the server alive?")
 def health():
     return {"status": "ok"}
 
+# ---------------------------------------------------------------------
+# USER API
+# ---------------------------------------------------------------------
+
+# Registers a new passenger and stores their information in users.json.
 @app.post("/users", response_model=UserResponse, status_code=201)
 def register_user(user_data: UserCreate):
     if email_exists(user_data.email):
@@ -252,6 +366,7 @@ def register_user(user_data: UserCreate):
 
     return new_user
 
+# Retrieves the profile of a passenger after checking ownership.
 @app.get("/users/{user_id}", response_model=UserResponse)
 def get_user(
     user_id: int,
@@ -270,6 +385,8 @@ def get_user(
 
     return user
 
+# Updates selected passenger details without replacing the
+# entire user record.
 @app.patch(
     "/users/{user_id}",
     response_model=UserResponse
@@ -308,6 +425,13 @@ def update_user(
 
     return user
 
+
+# ---------------------------------------------------------------------
+# MOCK PAYMENT API
+# ---------------------------------------------------------------------
+
+# Simulates a payment for an existing booking and saves the
+# transaction details in payments.json.
 @app.post(
     "/payments/mock",
     response_model=PaymentResponse,
@@ -364,6 +488,7 @@ def make_mock_payment(
 
     return payment
 
+# Retrieves the details of a particular payment.
 @app.get(
     "/payments/{payment_id}",
     response_model=PaymentResponse
@@ -395,6 +520,7 @@ def get_payment(
 
     return payment
 
+# Retrieves all payment attempts associated with a booking.
 @app.get("/bookings/{booking_id}/payment")
 def get_booking_payments(
     booking_id: int,
