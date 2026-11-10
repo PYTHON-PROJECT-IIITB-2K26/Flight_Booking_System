@@ -1,4 +1,4 @@
-from fastapi import APIRouter,HTTPException,Query,Field
+from fastapi import FastAPI, APIRouter,HTTPException,Query,Depends
 from datetime import datetime,date
 import json
 import os
@@ -8,7 +8,7 @@ from booking_models import passengercategory,seattype,flightcarddisplay,flightse
 from dynamicprice import calculate_flight_price
 
 
-router = APIRouter(tags=["FLIGHTS SEARCH ENGINE"])
+app = FastAPI(title="Flight Search Engine API", description="API for searching flights based on origin, destination, date, and passenger details.", version="1.0.0")
 
 BASE_FOLDER = os.path.dirname(os.path.abspath(__file__))
 
@@ -17,18 +17,18 @@ SEAT_AVAILABILITY_PATH = os.path.join(BASE_FOLDER,"seat_availability.json")
 
 def load_flight_database():
     if not os.path.exists(FLIGHT_DATABASE_PATH):
-        raise HTTPEXCEPTION(status_code=500, detail="Flight database not found.")
+        raise HTTPException(status_code=500, detail="Flight database not found.")
     with open(FLIGHT_DATABASE_PATH,"r" , encoding = "utf-8") as file:
         return json.load(file)
 
 
 def load_seat_availability():
     if not os.path.exists(SEAT_AVAILABILITY_PATH):
-        raise HTTPEXCEPTION(status_code=500, detail="Seat availability database not found.")
+        raise HTTPException(status_code=500, detail="Seat availability database not found.")
     with open(SEAT_AVAILABILITY_PATH,"r" , encoding = "utf-8") as file:
         return json.load(file)
 
-def run_flight_search(body: flightsearchrequest , response_model=searchresponse):
+def run_flight_search(body: flightsearchrequest, response_model=searchresponse):
 
     try:
         flight_date_checkformat = datetime.strptime(body.departure_date.strip(),"%Y-%m-%d").date()
@@ -55,7 +55,7 @@ def run_flight_search(body: flightsearchrequest , response_model=searchresponse)
 
 
     date_key = body.departure_date.strip()
-    daily_seats_map = seats_availabilty.get(date_key,{})
+    daily_seats_map = seats_availability.get(date_key,{})
 
     matched_flights: list[flightcarddisplay] = []
 
@@ -75,7 +75,7 @@ def run_flight_search(body: flightsearchrequest , response_model=searchresponse)
         if available_seats < body.num_passengers:
             continue
 
-        single_flight_price = calculate_flight_price(flight_date_str = date_key, booking_date_str = today_date , base_price = flight.get("base price",0),is_student = is_student , is_business = is_business)
+        single_flight_price = calculate_flight_price(flight_date_str = date_key, booking_date_str = today_date , base_price = flight.get("base_price",0),is_student = is_student , is_business = is_business)
 
         total_price = single_flight_price * body.num_passengers
 
@@ -86,15 +86,15 @@ def run_flight_search(body: flightsearchrequest , response_model=searchresponse)
             origin = flight.get("origin",""),
             destination = flight.get("destination",""),
             departure_date = date_key,
-            departure_time = flight.get("deprture_time",""),
+            departure_time = flight.get("departure_time",""),
             arrival_time = flight.get("arrival_time",""),
             available_seats = available_seats,
             price = float(single_flight_price),
             total_price = float(total_price),
-            category_selected = body.category.value,
+            passengercategory = body.category.value,
             baggage_type_selected = baggage_allowance,
             seat_type_selected = body.seat.value,
-            layover = flight.get("layover","DIRECT FLIGHT")
+            layover = flight.get("layover","DIRECT FLIGHT"),
             duration = flight.get("duration","N/A")
         )
         matched_flights.append(card)
@@ -104,7 +104,7 @@ def run_flight_search(body: flightsearchrequest , response_model=searchresponse)
         destination = body.destination,
         departure_date = date_key,
         num_passengers = body.num_passengers,
-        category_selected=body.category.value,
+        passengercategory=body.category.value,
         seat_type_selected=body.seat.value,
         total_flights_found = len(matched_flights),
         flights = matched_flights
@@ -112,11 +112,11 @@ def run_flight_search(body: flightsearchrequest , response_model=searchresponse)
 
 
 
-@router.get("/search_flights",summary = "search and showcase flights(get query)",response_model=searchresponse)
+@app.get("/search_flights",summary = "search and showcase flights(get query)",response_model=searchresponse)
 def search_flights_get(
     origin:str = Query(..., description="The origin airport name",example="New York"),
     destination:str = Query(..., description="The destination airport name",example="Los Angeles"),
-    departure_date:str = Query(..., description="The departure date in YYYY-MM-DD format",example="2023-12-25"),
+    departure_date:str = Query(..., description="The departure date in YYYY-MM-DD format",example="2026-12-25"),
     num_passengers:int = Query(..., description="The number of passengers",example=2),
     category:passengercategory= Query(passengercategory.NORMAL, description="The passenger category",example="Normal or Student"),
     seat:seattype = Query(seattype.ECONOMY, description="The seat type",example="Economy or Business")
@@ -133,6 +133,7 @@ def search_flights_get(
     return run_flight_search(req)
 
 
-@router.post("/search_flights",summary = "search and showcase flights(post body)",response_model=searchresponse)
+
+@app.post("/search_flights",summary = "search and showcase flights(post body)",response_model=searchresponse)
 def search_flights_post(body:flightsearchrequest):
     return run_flight_search(body)
