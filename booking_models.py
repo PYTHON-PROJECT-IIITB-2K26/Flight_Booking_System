@@ -38,6 +38,7 @@ class flightcarddisplay(BaseModel):  # Define a Pydantic model for flight card d
     arrival_time: str
     available_seats: int
     price: float
+    total_price: float
     category_selected:str
     baggage_type_selected:str
     seat_type_selected:str
@@ -49,9 +50,12 @@ class searchresponse(BaseModel):  # Define a Pydantic model for search responses
     origin:str
     destination:str
     departure_date:str
-    passengers_searched:int
+    num_passengers:int
     total_flights_found:int
     flights: list[flightcarddisplay]  # A list of flight card displays representing the available flights that match the search criteria
+    category_selected:str
+    seat_type_selected:str
+   
     @computed_field
     def baggage_allowance(allowed_weight:str):
         if allowed_weight.passangercategory.lower() == "student"
