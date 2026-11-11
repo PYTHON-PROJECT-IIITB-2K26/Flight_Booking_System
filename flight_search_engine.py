@@ -3,7 +3,7 @@ from datetime import datetime,date
 import json
 import os
 
-from booking_models import passengercategory,seattype,flightcarddisplay,flightsearchrequest,searchresponse
+from booking_models import passengercategory,seattype,flightcarddisplay,flightsearchrequest,searchresponse,cityname
 
 from dynamicprice import calculate_flight_price
 
@@ -29,6 +29,9 @@ def load_seat_availability():
         return json.load(file)
 
 def run_flight_search(body: flightsearchrequest, response_model=searchresponse):
+
+    if body.origin == body.destination:
+        raise HTTPException(status_code=400, detail="Origin and destination cannot be the same.")
 
     try:
         flight_date_checkformat = datetime.strptime(body.departure_date.strip(),"%Y-%m-%d").date()
@@ -62,8 +65,8 @@ def run_flight_search(body: flightsearchrequest, response_model=searchresponse):
 
 
     for record_id,flight in flights_db.items():
-        origin_match = (flight.get("origin","").strip().lower() == body.origin.strip().lower())
-        destination_match = (flight.get("destination","").strip().lower() == body.destination.strip().lower())
+        origin_match = (flight.get("origin","").strip().lower() == body.origin.value.strip().lower())
+        destination_match = (flight.get("destination","").strip().lower() == body.destination.value.strip().lower())
 
         if not(origin_match and destination_match):
             continue
@@ -100,8 +103,8 @@ def run_flight_search(body: flightsearchrequest, response_model=searchresponse):
         matched_flights.append(card)
     matched_flights.sort(key=lambda x: x.price)
     return searchresponse(
-        origin = body.origin,
-        destination = body.destination,
+        origin = body.origin.value,
+        destination = body.destination.value,
         departure_date = date_key,
         num_passengers = body.num_passengers,
         passengercategory=body.category.value,
@@ -114,8 +117,8 @@ def run_flight_search(body: flightsearchrequest, response_model=searchresponse):
 
 @app.get("/search_flights",summary = "search and showcase flights(get query)",response_model=searchresponse)
 def search_flights_get(
-    origin:str = Query(..., description="The origin airport name",example="New York"),
-    destination:str = Query(..., description="The destination airport name",example="Los Angeles"),
+    origin:cityname = Query(cityname.MUMBAI, description="The origin airport name",example="New York"),
+    destination:cityname = Query(cityname.BANGALORE, description="The destination airport name",example="Los Angeles"),
     departure_date:str = Query(..., description="The departure date in YYYY-MM-DD format",example="2026-12-25"),
     num_passengers:int = Query(..., description="The number of passengers",example=2),
     category:passengercategory= Query(passengercategory.NORMAL, description="The passenger category",example="Normal or Student"),

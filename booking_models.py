@@ -12,10 +12,20 @@ class seattype(str, Enum):
     ECONOMY = "Economy"
     BUSINESS = "Business"
 
+class cityname(str, Enum):
+    DELHI = "Delhi"
+    MUMBAI = "Mumbai"
+    BANGALORE = "Bangalore"
+    DUBAI = "Dubai"
+    TOKYO = "Tokyo"
+    BEIJING = "Beijing"
+    LONDON = "London"
+    SYDNEY = "Sydney"
+
 
 class flightsearchrequest(BaseModel):
-    origin: str = Field(..., description="The origin airport name")
-    destination: str = Field(..., description="The destination airport name")
+    origin: cityname = Field(cityname.MUMBAI, description="The origin airport name")
+    destination: cityname = Field(cityname.BANGALORE, description="The destination airport name")
     departure_date: str = Field(..., description="The departure date in YYYY-MM-DD format")
     num_passengers: int = Field(..., ge=1, le=9, description="The number of passengers")
     category: passengercategory = Field(passengercategory.NORMAL, description="The passenger category")
