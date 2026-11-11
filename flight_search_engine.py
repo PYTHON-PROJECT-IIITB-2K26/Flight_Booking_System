@@ -8,7 +8,8 @@ from booking_models import passengercategory,seattype,flightcarddisplay,flightse
 from dynamicprice import calculate_flight_price
 
 
-router= APIRouter(tags=["Flight Search Engine"])
+
+router= APIRouter(tags=["STEP 1: Flight Search Engine"])
 
 BASE_FOLDER = os.path.dirname(os.path.abspath(__file__))
 
