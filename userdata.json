@@ -1,37 +1,14 @@
 [
     {
-        "username": "flight_admin",
-        "password": "AdminSecurePassword@123",
-        "security_question": "Admin clearance code",
-        "security_answer": "alpha-tango",
-        "role": "admin"
+        "username": "maitrik.gosaliya",
+        "password": "21b1f30869c07b2d46d6af92337b9f46edc3c5246ebc210529118c65da45c1ed",
+        "security_question": "my first school",
+        "security_answer": "32e2a7e51cec8b92caa74e4ae77e6afd961307dd6800f63cf3c5af84c3b8aa73"
     },
     {
-        "username": "maitrikgosaliya",
-        "password": "hgihdih@123A",
-        "security_question": "my place of birth",
-        "security_answer": "ahmedabad",
-        "role": "user"
-    },
-    {
-        "username": "vanshjain",
-        "password": "12345@ABCd",
-        "security_question": "What was your first pet's name?",
-        "security_answer": "harshul",
-        "role": "user"
-    },
-    {
-        "username": "hrishitpatel",
-        "password": "Aryan@123",
-        "security_question": "What was your first pet's name?",
-        "security_answer": "priyan",
-        "role": "user"
-    },
-    {
-        "username": "aryan_rathod",
-        "password": "priyanNimotiGAnd@123",
-        "security_question": "What was your first pet's name?",
-        "security_answer": "babu",
-        "role": "user"
+        "username": "bhgayabhavsar",
+        "password": "b8da87b9ec59146864e26adb92af143997e4d4f5ea6d0c20d3cb5f037d488438",
+        "security_question": "my name",
+        "security_answer": "e2d511b4badafef3a8a8b4394ecc198471b422b4cb14f81ec915d06805f4fc38"
     }
 ]
