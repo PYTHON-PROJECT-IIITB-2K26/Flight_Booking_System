@@ -4,7 +4,7 @@ import hashlib
 from fastapi import FastAPI, HTTPException, status,APIRouter
 from fastapi.middleware.cors import CORSMiddleware
 
-router = APIRouter(tags=["SECURITY AND ADMIN"])
+router = APIRouter(tags=["STEP 0: SECURITY AND ADMIN"])
 
 
 
