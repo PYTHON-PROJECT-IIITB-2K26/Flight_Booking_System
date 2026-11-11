@@ -8,7 +8,7 @@ from booking_models import passengercategory,seattype,flightcarddisplay,flightse
 from dynamicprice import calculate_flight_price
 
 
-app = FastAPI(title="Flight Search Engine API", description="API for searching flights based on origin, destination, date, and passenger details.", version="1.0.0")
+router= APIRouter(tags=["Flight Search Engine"])
 
 BASE_FOLDER = os.path.dirname(os.path.abspath(__file__))
 
@@ -115,7 +115,7 @@ def run_flight_search(body: flightsearchrequest, response_model=searchresponse):
 
 
 
-@app.get("/search_flights",summary = "search and showcase flights(get query)",response_model=searchresponse)
+@router.get("/search_flights",summary = "search and showcase flights(get query)",response_model=searchresponse)
 def search_flights_get(
     origin:cityname = Query(cityname.MUMBAI, description="The origin airport name",example="New York"),
     destination:cityname = Query(cityname.BANGALORE, description="The destination airport name",example="Los Angeles"),
@@ -137,6 +137,6 @@ def search_flights_get(
 
 
 
-@app.post("/search_flights",summary = "search and showcase flights(post body)",response_model=searchresponse)
+@router.post("/search_flights",summary = "search and showcase flights(post body)",response_model=searchresponse)
 def search_flights_post(body:flightsearchrequest):
     return run_flight_search(body)
