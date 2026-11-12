@@ -13,7 +13,17 @@ def calculate_flight_price(flight_date_str, booking_date_str, base_price, is_stu
     Returns:
     int: The final calculated price.
     """
-    
+
+    BASE_FOLDER = os.path.dirname(os.path.abspath(__file__))
+    FESTIVAL_DATES = os.path.join(BASE_FOLDER,"holiday_dates.json")
+
+    def load_fest_database():
+    if not os.path.exists(FESTIVAL_DATES):
+        raise HTTPException(status_code=500, detail="Festival database not found.")
+    with open(FESTIVAL_DATES,"r" , encoding = "utf-8") as file:
+        return json.load(file)
+
+    festivals= load_fest_database()
     # 1. Parse the string dates into datetime objects so we can do math with them
     flight_date = datetime.strptime(flight_date_str, "%Y-%m-%d")
     booking_date = datetime.strptime(booking_date_str, "%Y-%m-%d")
@@ -30,14 +40,10 @@ def calculate_flight_price(flight_date_str, booking_date_str, base_price, is_stu
     month = flight_date.month
     day = flight_date.day
     
-    if (month == 12 and day >= 25) or (month == 1 and day <= 2): # Dec 25 to Jan 2 (Christmas to New Year)
-        is_festive = True
-    elif month == 1 and day == 13:   # Lohri
-        is_festive = True
-    elif month == 1 and day == 14:   # Uttarayan
-        is_festive = True
-    elif month == 1 and day == 24:   # Vasant Panchami (Using Jan 24 for 2026 reference)
-        is_festive = True
+    for dateset in festivals.values():
+        for date in dateset:
+            if day==date[0] and month==date[1]:
+                is_festive=True
 
     # 4. Initialize a base multiplier
     multiplier = 1.0
