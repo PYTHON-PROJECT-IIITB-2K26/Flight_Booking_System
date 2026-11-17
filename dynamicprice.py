@@ -21,10 +21,10 @@ def calculate_flight_price(flight_date_str, booking_date_str, base_price, is_stu
     FESTIVAL_DATES = os.path.join(BASE_FOLDER,"holiday_dates.json")
 
     def load_fest_database():
-    if not os.path.exists(FESTIVAL_DATES):
-        raise HTTPException(status_code=500, detail="Festival database not found.")
-    with open(FESTIVAL_DATES,"r" , encoding = "utf-8") as file:
-        return json.load(file)
+        if not os.path.exists(FESTIVAL_DATES):
+            raise HTTPException(status_code=500, detail="Festival database not found.")
+        with open(FESTIVAL_DATES,"r" , encoding = "utf-8") as file:
+            return json.load(file)
 
     festivals= load_fest_database()
     # 1. Parse the string dates into datetime objects so we can do math with them
