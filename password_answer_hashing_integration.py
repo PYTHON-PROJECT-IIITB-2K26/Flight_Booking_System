@@ -3,6 +3,7 @@ import json
 import hashlib
 from fastapi import FastAPI, HTTPException, status,APIRouter
 from fastapi.middleware.cors import CORSMiddleware
+from passenger_module import create_login_session
 
 router = APIRouter(tags=["STEP 0: SECURITY AND ADMIN"])
 
@@ -101,26 +102,36 @@ def signup(
 
 
 @router.get("/login")
-def login(username: str, password: str):
-    # Search for the user in the database
+def login(
+    username: str,
+    password: str,
+    role: str = "passenger"
+):
     for item in userdata:
-        if username == item["username"]:
+
+        if username.strip().casefold() == item["username"].strip().casefold():
+
             stored_user = UserCredentials(
-                item["username"], 
-                item["password"],  # Stored as hash in database
-                item.get("security_question", ""), 
+                item["username"],
+                item["password"],
+                item.get("security_question", ""),
                 item.get("security_answer", "")
             )
-            
-            # Verify plain user input against stored hash
+
             if stored_user.verify_password(password):
-                return {"message": f"Welcome back, {username}! Login successful."}
-            
+
+                # Create a session after successful password verification.
+                # The role and username will not need to be entered again.
+                return create_login_session(
+                    item["username"],
+                    role
+                )
+
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="Incorrect password."
             )
-            
+
     raise HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail="Username not found."
