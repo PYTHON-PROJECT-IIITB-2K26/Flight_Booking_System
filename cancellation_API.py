@@ -214,10 +214,8 @@ class TicketCancellationInput(BaseModel):
 
 
 router = APIRouter(tags=["Cancellation"])
-app = FastAPI(title="Flight Booking and Cancellation API")
 
-
-@app.post(
+@router.post(
     "/passenger/bookings/{booking_id}/cancel",
     summary="Cancel one or multiple tickets"
 )

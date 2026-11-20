@@ -4,6 +4,7 @@ from flight_search_engine import router as search_router
 from password_answer_hashing_integration import router as security_router
 from fest_admin import router as fest_update_router
 from passenger_module import (passenger_router, admin_router)
+from cancellation_API import router as cancellation_router
 
 app = FastAPI(title = "FLIGHT BOOKING SYSTEM")
 
@@ -19,6 +20,7 @@ app.include_router(search_router)
 app.include_router(fest_update_router)
 app.include_router(passenger_router)
 app.include_router(admin_router)
+app.include_router(cancellation_router)
 
 @app.get("/")
 def root():
