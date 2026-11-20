@@ -1,14 +1,1 @@
-[
-    {
-        "payment_id": "PAY-78730D1618",
-        "checkout_id": "CHK-8FDD7184A9",
-        "booking_id": "SKY261117E97DAC",
-        "username": "sarthakmodi333",
-        "amount": 14700,
-        "currency": "INR",
-        "payment_method": "UPI",
-        "status": "SUCCESS",
-        "transaction_reference": "MOCK-TXN-1C0B019D",
-        "created_at": "2026-11-17T18:03:21.667653+00:00"
-    }
-]
+[]
