@@ -1,1 +1,40 @@
-[]
+[
+    {
+        "booking_id": "BKG-03DC9FEDD31D",
+        "checkout_id": "CHK-2829C57E0967",
+        "username": "guest",
+        "flight_id": "FLIGHT-002",
+        "departure_date": "2026-12-12",
+        "seat_type": "Economy",
+        "passenger_category": "Normal",
+        "passenger_count": 2,
+        "passengers": [
+            {
+                "name": "Aarav Sharma",
+                "age": 18,
+                "gender": "Male"
+            },
+            {
+                "name": "Riya Verma",
+                "age": 21,
+                "gender": "Female"
+            }
+        ],
+        "seat_numbers": [
+            1,
+            2
+        ],
+        "total_fare": 12012,
+        "total_price": 12012,
+        "original_passenger_count": 2,
+        "original_total_price": 12012,
+        "currency": "INR",
+        "payment_id": "PAY-8B3241B44E99",
+        "status": "CONFIRMED",
+        "created_at": "2026-11-20T11:05:33.885347+00:00",
+        "confirmed_at": "2026-11-20T11:06:44.533309+00:00",
+        "cancelled_seats": [],
+        "total_refund": 0,
+        "cancellation_history": []
+    }
+]

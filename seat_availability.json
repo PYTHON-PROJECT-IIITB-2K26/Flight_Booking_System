@@ -28273,9 +28273,12 @@
             "booked_seats_business": []
         },
         "FLIGHT-002": {
-            "available_seats_economy": 119,
+            "available_seats_economy": 117,
             "available_seats_business": 4,
-            "booked_seats_economy": [],
+            "booked_seats_economy": [
+                1,
+                2
+            ],
             "booked_seats_business": []
         },
         "FLIGHT-003": {

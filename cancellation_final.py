@@ -200,8 +200,9 @@ def calculate_refund(ticket_price: float, days_before_flight: int) -> Dict[str, 
 # SECTION 5 - PYDANTIC SCHEMAS & ROUTING SETUP
 # =====================================================================
 
+
 class TicketCancellationInput(BaseModel):
-    seat_numbers: List[Union[int, str]] = Field(..., min_length=1)
+    seat_numbers: List[int] = Field(..., min_length=1)
 
     @field_validator("seat_numbers")
     @classmethod
@@ -214,8 +215,10 @@ class TicketCancellationInput(BaseModel):
 
 
 router = APIRouter(tags=["Cancellation"])
+app = FastAPI(title="Flight Booking and Cancellation API")
 
-@router.post(
+
+@app.post(
     "/passenger/bookings/{booking_id}/cancel",
     summary="Cancel one or multiple tickets"
 )
