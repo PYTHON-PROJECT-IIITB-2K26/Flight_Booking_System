@@ -10,5 +10,57 @@
         "status": "SUCCESS",
         "transaction_reference": "MOCKTXN-5867C90E5C63",
         "created_at": "2026-11-20T11:06:44.532999+00:00"
+    },
+    {
+        "payment_id": "PAY-4285CA6FDB51",
+        "checkout_id": "CHK-CC9050E5997D",
+        "booking_id": "BKG-1B2E324BB4C5",
+        "username": "vansh",
+        "amount": 81000,
+        "currency": "INR",
+        "payment_method": "Card",
+        "status": "PARTIALLY_REFUNDED",
+        "transaction_reference": "MOCKTXN-BB2205118EB9",
+        "created_at": "2026-11-20T19:49:03.112390+00:00",
+        "refunded_amount": 21600.0,
+        "refund_transactions": [
+            {
+                "refund_id": "REF-919A63875F",
+                "booking_id": "BKG-1B2E324BB4C5",
+                "seat_numbers": [
+                    8,
+                    9
+                ],
+                "amount": 21600.0,
+                "currency": "INR",
+                "refund_percentage": 40,
+                "days_before_flight": 7,
+                "created_at": "2026-11-20T19:51:09.318412+00:00"
+            }
+        ]
+    },
+    {
+        "payment_id": "PAY-C7FC51E40F21",
+        "checkout_id": "CHK-200B2909AA9F",
+        "booking_id": "BKG-F10AF6F0B037",
+        "username": "vansh",
+        "amount": 27000,
+        "currency": "INR",
+        "payment_method": "UPI",
+        "status": "SUCCESS",
+        "transaction_reference": "MOCKTXN-B24508A1B50E",
+        "created_at": "2026-11-20T19:50:33.344429+00:00"
+    },
+    {
+        "payment_id": "PAY-BCE954517D4D",
+        "checkout_id": "CHK-59067F10547D",
+        "booking_id": "BKG-9DB98234FC43",
+        "username": "vansh",
+        "amount": 27000,
+        "currency": "INR",
+        "payment_method": "UPI",
+        "status": "SUCCESS",
+        "transaction_reference": "MOCKTXN-9E82D039F5E9",
+        "created_at": "2026-11-20T19:51:55.958180+00:00"
     }
 ]

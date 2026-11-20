@@ -9,7 +9,6 @@ import uuid
 from fastapi import FastAPI, APIRouter, HTTPException, Depends, Header
 from pydantic import BaseModel, Field, field_validator
 
-app = FastAPI(title="Flight Booking and Cancellation API")
 
 # =====================================================================
 # SECTION 1 - FILE PATHS AND CONFIGURATION
@@ -215,10 +214,10 @@ class TicketCancellationInput(BaseModel):
 
 
 router = APIRouter(tags=["Cancellation"])
-app = FastAPI(title="Flight Booking and Cancellation API")
 
 
-@app.post(
+
+@router.post(
     "/passenger/bookings/{booking_id}/cancel",
     summary="Cancel one or multiple tickets"
 )
@@ -468,4 +467,3 @@ def cancel_tickets(
 
 
 # Include router in app so that both cancellation.router and cancellation.app work
-app.include_router(router)

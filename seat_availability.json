@@ -8078,9 +8078,15 @@
     "2026-11-27": {
         "FLIGHT-001": {
             "available_seats_economy": 153,
-            "available_seats_business": 11,
+            "available_seats_business": 8,
             "booked_seats_economy": [],
-            "booked_seats_business": []
+            "booked_seats_business": [
+                10,
+                11,
+                8
+            ],
+            "total_seats_economy": 153,
+            "total_seats_business": 11
         },
         "FLIGHT-002": {
             "available_seats_economy": 119,

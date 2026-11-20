@@ -33,5 +33,140 @@
         "booking_id": "BKG-03DC9FEDD31D",
         "payment_id": "PAY-8B3241B44E99",
         "confirmed_at": "2026-11-20T11:06:44.533312+00:00"
+    },
+    {
+        "username": "vansh",
+        "flight_id": "FLIGHT-001",
+        "departure_date": "2026-11-27",
+        "seat_type": "Business",
+        "passenger_category": "Normal",
+        "passenger_count": 3,
+        "total_fare": 81000,
+        "total_price": 81000,
+        "currency": "INR",
+        "status": "CONFIRMED",
+        "selected_at": "2026-11-20T19:48:15.741462+00:00",
+        "passengers": [
+            {
+                "name": "ab",
+                "age": 25,
+                "gender": "Male"
+            },
+            {
+                "name": "cd",
+                "age": 25,
+                "gender": "Male"
+            },
+            {
+                "name": "ef",
+                "age": 25,
+                "gender": "Male"
+            }
+        ],
+        "seat_numbers": [
+            8,
+            9,
+            10
+        ],
+        "checkout_id": "CHK-CC9050E5997D",
+        "passenger_details_saved_at": "2026-11-20T19:48:32.015583+00:00",
+        "seats_selected_at": "2026-11-20T19:48:50.713734+00:00",
+        "booking_id": "BKG-1B2E324BB4C5",
+        "payment_id": "PAY-4285CA6FDB51",
+        "confirmed_at": "2026-11-20T19:49:03.112554+00:00"
+    },
+    {
+        "username": "vansh",
+        "flight_id": "FLIGHT-001",
+        "departure_date": "2026-11-27",
+        "seat_type": "Economy",
+        "passenger_category": "Normal",
+        "passenger_count": 1,
+        "total_fare": 10800,
+        "total_price": 10800,
+        "currency": "INR",
+        "status": "PASSENGERS_SAVED",
+        "selected_at": "2026-11-20T19:49:31.347073+00:00",
+        "passengers": [
+            {
+                "name": "fe",
+                "age": 25,
+                "gender": "Male"
+            }
+        ],
+        "seat_numbers": [],
+        "checkout_id": "CHK-AE0444FD3A61",
+        "passenger_details_saved_at": "2026-11-20T19:49:42.124302+00:00"
+    },
+    {
+        "username": "vansh",
+        "flight_id": "FLIGHT-001",
+        "departure_date": "2026-11-27",
+        "seat_type": "Business",
+        "passenger_category": "Normal",
+        "passenger_count": 1,
+        "total_fare": 27000,
+        "total_price": 27000,
+        "currency": "INR",
+        "status": "AWAITING_PASSENGER_DETAILS",
+        "selected_at": "2026-11-20T19:50:05.921893+00:00"
+    },
+    {
+        "username": "vansh",
+        "flight_id": "FLIGHT-001",
+        "departure_date": "2026-11-27",
+        "seat_type": "Business",
+        "passenger_category": "Normal",
+        "passenger_count": 1,
+        "total_fare": 27000,
+        "total_price": 27000,
+        "currency": "INR",
+        "status": "CONFIRMED",
+        "selected_at": "2026-11-20T19:50:13.742186+00:00",
+        "passengers": [
+            {
+                "name": "qws",
+                "age": 25,
+                "gender": "Male"
+            }
+        ],
+        "seat_numbers": [
+            11
+        ],
+        "checkout_id": "CHK-200B2909AA9F",
+        "passenger_details_saved_at": "2026-11-20T19:50:16.841791+00:00",
+        "seats_selected_at": "2026-11-20T19:50:31.742505+00:00",
+        "booking_id": "BKG-F10AF6F0B037",
+        "payment_id": "PAY-C7FC51E40F21",
+        "confirmed_at": "2026-11-20T19:50:33.344520+00:00"
+    },
+    {
+        "username": "vansh",
+        "flight_id": "FLIGHT-001",
+        "departure_date": "2026-11-27",
+        "seat_type": "Business",
+        "passenger_category": "Normal",
+        "passenger_count": 1,
+        "total_fare": 27000,
+        "total_price": 27000,
+        "currency": "INR",
+        "status": "CONFIRMED",
+        "selected_at": "2026-11-20T19:51:40.488832+00:00",
+        "passengers": [
+            {
+                "name": "wqdfegbgnh",
+                "age": 25,
+                "gender": "Male"
+            }
+        ],
+        "seat_numbers": [
+            8
+        ],
+        "checkout_id": "CHK-59067F10547D",
+        "passenger_details_saved_at": "2026-11-20T19:51:43.580347+00:00",
+        "seats_selected_at": "2026-11-20T19:51:53.216497+00:00",
+        "booking_id": "BKG-9DB98234FC43",
+        "payment_id": "PAY-BCE954517D4D",
+        "confirmed_at": "2026-11-20T19:51:55.958262+00:00"
     }
 ]
