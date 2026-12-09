@@ -168,5 +168,68 @@
         "booking_id": "BKG-9DB98234FC43",
         "payment_id": "PAY-BCE954517D4D",
         "confirmed_at": "2026-11-20T19:51:55.958262+00:00"
+    },
+    {
+        "username": "harshul",
+        "flight_id": "FLIGHT-154",
+        "departure_date": "2026-12-25",
+        "seat_type": "Economy",
+        "passenger_category": "Normal",
+        "passenger_count": 2,
+        "total_fare": 138600,
+        "total_price": 138600,
+        "currency": "INR",
+        "status": "PASSENGERS_SAVED",
+        "selected_at": "2026-12-09T16:09:42.331547+00:00",
+        "passengers": [
+            {
+                "name": "harshul",
+                "age": 25,
+                "gender": "Male"
+            },
+            {
+                "name": "maitrik",
+                "age": 23,
+                "gender": "Male"
+            }
+        ],
+        "seat_numbers": [],
+        "checkout_id": "CHK-7E562AB89DBF",
+        "passenger_details_saved_at": "2026-12-09T16:09:59.007324+00:00"
+    },
+    {
+        "username": "harshul",
+        "flight_id": "FLIGHT-154",
+        "departure_date": "2026-12-25",
+        "seat_type": "Economy",
+        "passenger_category": "Normal",
+        "passenger_count": 2,
+        "total_fare": 138600,
+        "total_price": 138600,
+        "currency": "INR",
+        "created_at": "2026-12-09T16:10:45.777328+00:00",
+        "status": "CONFIRMED",
+        "passengers": [
+            {
+                "name": "harshul",
+                "age": 25,
+                "gender": "Male"
+            },
+            {
+                "name": "maitrik",
+                "age": 25,
+                "gender": "Male"
+            }
+        ],
+        "seat_numbers": [
+            5,
+            7
+        ],
+        "checkout_id": "CHK-8EBA31B2FA11",
+        "passenger_details_saved_at": "2026-12-09T16:10:45.777433+00:00",
+        "seats_selected_at": "2026-12-09T16:11:52.171954+00:00",
+        "booking_id": "BKG-926A5EF4520F",
+        "payment_id": "PAY-6D9F94E6AEED",
+        "confirmed_at": "2026-12-09T16:12:01.874645+00:00"
     }
 ]

@@ -62,5 +62,17 @@
         "status": "SUCCESS",
         "transaction_reference": "MOCKTXN-9E82D039F5E9",
         "created_at": "2026-11-20T19:51:55.958180+00:00"
+    },
+    {
+        "payment_id": "PAY-6D9F94E6AEED",
+        "checkout_id": "CHK-8EBA31B2FA11",
+        "booking_id": "BKG-926A5EF4520F",
+        "username": "harshul",
+        "amount": 138600,
+        "currency": "INR",
+        "payment_method": "UPI",
+        "status": "SUCCESS",
+        "transaction_reference": "MOCKTXN-7BE655941AD5",
+        "created_at": "2026-12-09T16:12:01.873528+00:00"
     }
 ]
