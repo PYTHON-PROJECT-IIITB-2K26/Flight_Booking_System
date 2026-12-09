@@ -641,13 +641,13 @@
     "airline": "Qatar Airways",
     "origin": "Mumbai",
     "destination": "Sydney",
-    "departure_time": "11:30",
-    "arrival_time": "03:00",
+    "departure_time": "12:00",
+    "arrival_time": "4:00",
     "available_seats_economy": 244,
     "available_seats_business": 39,
     "base_price": 61800.0,
     "layover": "Doha (2 hrs 30m)",
-    "duration": "15h 30m"
+    "duration": "16h 00m"
   },
   "51": {
     "flight_id": "FLIGHT-051",

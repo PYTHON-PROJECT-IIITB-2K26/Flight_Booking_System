@@ -159,43 +159,5 @@
         "cancelled_seats": [],
         "total_refund": 0,
         "cancellation_history": []
-    },
-    {
-        "booking_id": "BKG-926A5EF4520F",
-        "checkout_id": "CHK-8EBA31B2FA11",
-        "username": "harshul",
-        "flight_id": "FLIGHT-154",
-        "departure_date": "2026-12-25",
-        "seat_type": "Economy",
-        "passenger_category": "Normal",
-        "passenger_count": 2,
-        "passengers": [
-            {
-                "name": "harshul",
-                "age": 25,
-                "gender": "Male"
-            },
-            {
-                "name": "maitrik",
-                "age": 25,
-                "gender": "Male"
-            }
-        ],
-        "seat_numbers": [
-            5,
-            7
-        ],
-        "total_fare": 138600,
-        "total_price": 138600,
-        "original_passenger_count": 2,
-        "original_total_price": 138600,
-        "currency": "INR",
-        "payment_id": "PAY-6D9F94E6AEED",
-        "status": "CONFIRMED",
-        "created_at": "2026-12-09T16:10:45.777328+00:00",
-        "confirmed_at": "2026-12-09T16:12:01.874637+00:00",
-        "cancelled_seats": [],
-        "total_refund": 0,
-        "cancellation_history": []
     }
 ]

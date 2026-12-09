@@ -27,234 +27,650 @@ st.set_page_config(
 
 
 # =============================================================================
-# CLASSIC EDITORIAL LUXURY STYLING
+# SKY BLUE & BEIGE HIGH-CONTRAST VERDANA STYLING
 # =============================================================================
 
 def inject_styles() -> None:
     st.markdown(
         """
         <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap');
-
         :root {
-            --ivory: #F7F5F0;
-            --porcelain: #FFFFFF;
-            --navy: #16263B;
-            --navy-hover: #213754;
-            --brass: #9A7B4F;
-            --brass-soft: #EDE6D9;
-            --ink: #1C1E21;
-            --muted: #5F6368;
-            --border: #E2DDD3;
+            --sky-bg: #1E6FA8;
+            --sky-card: #144E78;
+            --sky-sidebar: #0E3A5C;
+            --sky-border: #5BA4D6;
+            --beige: #F7F1E1;
+            --beige-muted: #E6DEC8;
+            --beige-box: #FAF4E6;
+            --beige-accent: #F2D388;
+            --navy-ink: #0B253A;
+            --navy-muted: #4A657D;
+            --danger-btn: #D14334;
+            --danger-btn-hover: #B23225;
+            --success-card: #0F5146;
+            --success-border: #5EEAD4;
+            --unavail-gray: #707E8C;
+            --unavail-border: #3B4754;
         }
 
-        html, body, [data-testid="stAppViewContainer"] {
-            background-color: var(--ivory);
-            color: var(--ink);
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        /* Hide Deploy button, footer, and ALL sidebar collapse/shrink controls */
+        [data-testid="stAppDeployButton"],
+        .stDeployButton,
+        #MainMenu,
+        footer,
+        [data-testid="stSidebarCollapseButton"],
+        [data-testid="collapsedControl"],
+        [data-testid="stExpandSidebarButton"],
+        [data-testid="stSidebarHeader"] button,
+        section[data-testid="stSidebar"] button[aria-label*="Close"],
+        section[data-testid="stSidebar"] button[aria-label*="Collapse"] {
+            display: none !important;
+            visibility: hidden !important;
+        }
+
+        /* Lock sidebar permanently open */
+        section[data-testid="stSidebar"],
+        section[data-testid="stSidebar"][aria-expanded="false"],
+        section[data-testid="stSidebar"][aria-expanded="true"] {
+            display: flex !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            transform: translateX(0) !important;
+            margin-left: 0 !important;
+            min-width: 265px !important;
+            max-width: 285px !important;
+            width: 270px !important;
+            background-color: var(--sky-sidebar) !important;
+            border-right: 2px solid var(--sky-border) !important;
+        }
+
+        [data-testid="stSidebarContent"],
+        [data-testid="stSidebarUserContent"] {
+            display: block !important;
+            visibility: visible !important;
+        }
+
+        /* Global Verdana font (preserves Streamlit icon fonts) */
+        html, body, [data-testid="stAppViewContainer"], .stApp,
+        h1, h2, h3, h4, h5, h6, p, label, input, textarea, select, button, table, td, th, li {
+            font-family: Verdana, Geneva, Tahoma, sans-serif !important;
+        }
+
+        html, body, [data-testid="stAppViewContainer"], .stApp {
+            background-color: var(--sky-bg) !important;
+            color: var(--beige) !important;
         }
 
         [data-testid="stHeader"] {
-            background-color: rgba(247, 245, 240, 0.92);
-            border-bottom: 1px solid var(--border);
+            background-color: var(--sky-bg) !important;
+            border-bottom: 1px solid var(--sky-border) !important;
         }
 
-        [data-testid="stSidebar"] {
-            background-color: var(--navy);
-            color: #F4F1EA;
-            border-right: 1px solid #0F1B2B;
+        /* General text & headings on sky blue */
+        [data-testid="stAppViewContainer"] h1,
+        [data-testid="stAppViewContainer"] h2,
+        [data-testid="stAppViewContainer"] h3,
+        [data-testid="stAppViewContainer"] h4,
+        [data-testid="stAppViewContainer"] p,
+        [data-testid="stAppViewContainer"] label,
+        [data-testid="stWidgetLabel"] p,
+        [data-testid="stCaptionContainer"] p,
+        .stRadio label p,
+        .stCheckbox label p {
+            color: var(--beige) !important;
         }
 
-        [data-testid="stSidebar"] * {
-            color: #F4F1EA !important;
+        [data-testid="stWidgetLabel"] p {
+            font-weight: 600 !important;
+            font-size: 0.88rem !important;
         }
 
-        [data-testid="stSidebar"] .stRadio > label,
-        [data-testid="stSidebar"] p,
-        [data-testid="stSidebar"] span {
-            color: #E8E3D9 !important;
+        /* Sidebar typography */
+        section[data-testid="stSidebar"] p,
+        section[data-testid="stSidebar"] label,
+        section[data-testid="stSidebar"] .stRadio label div,
+        section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+            color: var(--beige) !important;
         }
 
-        [data-testid="stSidebar"] button {
-            background-color: transparent !important;
-            border: 1px solid rgba(154, 123, 79, 0.7) !important;
-            color: #F4F1EA !important;
-            border-radius: 3px !important;
+        /* High-contrast Sign Out / End Admin Session button on sidebar */
+        section[data-testid="stSidebar"] .stButton > button {
+            background-color: var(--danger-btn) !important;
+            border: 2px solid #FFB4A8 !important;
+            border-radius: 6px !important;
+            padding: 0.5rem 1rem !important;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important;
         }
 
-        [data-testid="stSidebar"] button:hover {
-            background-color: rgba(154, 123, 79, 0.22) !important;
-            border-color: #C4A474 !important;
+        section[data-testid="stSidebar"] .stButton > button,
+        section[data-testid="stSidebar"] .stButton > button p,
+        section[data-testid="stSidebar"] .stButton > button span {
+            color: #FFFFFF !important;
+            font-weight: 700 !important;
         }
 
-        h1, h2, h3, .serif-title {
-            font-family: 'Cormorant Garamond', Georgia, serif !important;
-            color: var(--navy) !important;
-            letter-spacing: 0.01em;
+        section[data-testid="stSidebar"] .stButton > button:hover {
+            background-color: var(--danger-btn-hover) !important;
+            border-color: #FFFFFF !important;
         }
 
+        /* Page titles */
         .page-title {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 2.35rem;
-            font-weight: 600;
-            color: var(--navy);
-            margin-bottom: 0.15rem;
-            line-height: 1.15;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--beige);
+            margin-bottom: 0.2rem;
+            line-height: 1.2;
         }
 
         .page-subtitle {
             font-size: 0.92rem;
-            color: var(--muted);
-            margin-bottom: 1.5rem;
-            letter-spacing: 0.02em;
+            color: var(--beige-muted);
+            margin-bottom: 1.4rem;
         }
 
         .gold-rule {
             height: 1px;
-            background-color: var(--border);
+            background-color: var(--sky-border);
             border: none;
             margin: 1.25rem 0 1.75rem 0;
         }
 
+        /* Forms & Cards */
+        [data-testid="stForm"] {
+            background-color: var(--sky-card) !important;
+            border: 1px solid var(--sky-border) !important;
+            border-radius: 8px !important;
+            padding: 1.35rem 1.5rem !important;
+        }
+
         .card {
-            background-color: var(--porcelain);
-            border: 1px solid var(--border);
-            border-radius: 4px;
+            background-color: var(--sky-card);
+            border: 1px solid var(--sky-border);
+            border-radius: 8px;
             padding: 1.35rem 1.5rem;
             margin-bottom: 1rem;
-            box-shadow: 0 2px 10px rgba(22, 38, 59, 0.035);
+            color: var(--beige);
+        }
+
+        /* Light/White Template Card for Booking & Payment Lookups (strict dark text) */
+        .template-card {
+            background-color: #FFFFFF;
+            border: 2px solid var(--sky-sidebar);
+            border-top: 5px solid var(--sky-sidebar);
+            border-radius: 8px;
+            padding: 1.3rem 1.5rem;
+            margin: 0.75rem 0 1rem 0;
+            color: var(--navy-ink) !important;
+            box-shadow: 0 3px 10px rgba(11, 37, 58, 0.18);
+        }
+
+        .template-card * {
+            color: var(--navy-ink) !important;
+        }
+
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.85rem 1.25rem;
+            margin-top: 0.85rem;
+            padding-top: 0.85rem;
+            border-top: 1px solid #CBD5E1;
+        }
+
+        .template-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #475569 !important;
+        }
+
+        .template-value {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #0B253A !important;
+            margin-top: 0.15rem;
+            word-break: break-word;
+        }
+
+        .template-status {
+            display: inline-block;
+            padding: 0.22rem 0.65rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 4px;
+            background-color: #0E3A5C !important;
+            color: #FFFFFF !important;
+        }
+
+        .success-banner {
+            background-color: var(--success-card);
+            border: 1px solid var(--success-border);
+            border-top: 4px solid var(--success-border);
+            border-radius: 8px;
+            padding: 1.65rem 1.9rem;
+            margin-bottom: 1.25rem;
+            color: var(--beige);
         }
 
         .flight-card {
-            background-color: var(--porcelain);
-            border: 1px solid var(--border);
-            border-left: 3px solid var(--navy);
-            border-radius: 4px;
+            background-color: var(--sky-card);
+            border: 1px solid var(--sky-border);
+            border-left: 4px solid var(--beige-accent);
+            border-radius: 8px;
             padding: 1.15rem 1.4rem;
             margin-bottom: 0.85rem;
+            color: var(--beige);
+        }
+
+        .flight-card:hover {
+            border-color: var(--beige-accent);
+            box-shadow: 0 4px 14px rgba(11, 37, 58, 0.28);
         }
 
         .flight-meta {
-            font-size: 0.82rem;
-            color: var(--muted);
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-        }
-
-        .flight-time {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 1.65rem;
-            font-weight: 600;
-            color: var(--navy);
-            font-variant-numeric: tabular-nums;
-        }
-
-        .flight-price {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 1.65rem;
+            font-size: 0.78rem;
+            color: var(--beige-accent);
             font-weight: 700;
-            color: var(--navy);
-            font-variant-numeric: tabular-nums;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
         }
 
+        .flight-time,
+        .flight-price {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--beige);
+        }
+
+        /* Stepper */
         .stepper {
             display: flex;
             gap: 0.5rem;
-            margin: 0.5rem 0 1.6rem 0;
+            margin: 0.5rem 0 1.5rem 0;
             flex-wrap: wrap;
         }
 
         .step-item {
             flex: 1;
             min-width: 130px;
-            background: var(--porcelain);
-            border: 1px solid var(--border);
-            border-radius: 3px;
+            background: var(--sky-card);
+            border: 1px solid var(--sky-border);
+            border-top: 3px solid var(--sky-border);
+            border-radius: 6px;
             padding: 0.65rem 0.85rem;
-            font-size: 0.8rem;
-            letter-spacing: 0.04em;
+            font-size: 0.76rem;
             text-transform: uppercase;
-            color: var(--muted);
+            color: var(--beige-muted);
+            font-weight: 600;
         }
 
         .step-active {
-            background: var(--navy);
-            border-color: var(--navy);
-            color: #F7F5F0;
-            font-weight: 600;
+            background: var(--beige-box);
+            border-color: var(--beige-accent);
+            border-top: 3px solid var(--beige-accent);
+            color: var(--navy-ink) !important;
+            font-weight: 700;
         }
 
         .step-done {
-            background: var(--brass-soft);
-            border-color: var(--brass);
-            color: var(--navy);
-            font-weight: 500;
+            background: var(--sky-sidebar);
+            border-color: var(--beige-accent);
+            border-top: 3px solid var(--beige-accent);
+            color: var(--beige);
+            font-weight: 700;
         }
 
+        /* Badges */
         .badge {
             display: inline-block;
-            padding: 0.2rem 0.6rem;
+            padding: 0.22rem 0.65rem;
             font-size: 0.72rem;
-            letter-spacing: 0.06em;
             text-transform: uppercase;
-            border-radius: 2px;
-            border: 1px solid var(--brass);
-            color: var(--navy);
-            background-color: var(--brass-soft);
+            border-radius: 4px;
+            border: 1px solid var(--beige-accent);
+            color: var(--navy-ink);
+            background-color: var(--beige-accent);
+            font-weight: 700;
+        }
+
+        .badge-success {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            border-radius: 4px;
+            border: 1px solid var(--success-border);
+            color: var(--navy-ink);
+            background-color: var(--success-border);
+            font-weight: 700;
+        }
+
+        /* Seat legend */
+        .seat-legend {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            font-size: 0.84rem;
             font-weight: 600;
+            color: var(--beige);
+            margin: 0.75rem 0 1rem 0;
         }
 
-        .stButton > button[kind="primary"] {
-            background-color: var(--navy) !important;
-            color: #F7F5F0 !important;
-            border: 1px solid var(--navy) !important;
-            border-radius: 3px !important;
+        .seat-swatch {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+            margin-right: 0.45rem;
+            vertical-align: -3px;
+        }
+
+        /* High-contrast Text Boxes, Selects, Number Inputs & Multiselects */
+        [data-baseweb="input"] > div,
+        [data-baseweb="base-input"],
+        [data-baseweb="select"] > div,
+        [data-baseweb="textarea"] > div {
+            background-color: var(--beige-box) !important;
+            border: 1.5px solid var(--sky-sidebar) !important;
+            border-radius: 6px !important;
+            color: var(--navy-ink) !important;
+        }
+
+        [data-baseweb="input"] input,
+        [data-baseweb="base-input"] input,
+        [data-baseweb="textarea"] textarea,
+        [data-baseweb="select"] input,
+        [data-baseweb="select"] span,
+        [data-baseweb="select"] div {
+            color: var(--navy-ink) !important;
+            -webkit-text-fill-color: var(--navy-ink) !important;
+            caret-color: var(--navy-ink) !important;
             font-weight: 500 !important;
-            letter-spacing: 0.03em;
-            padding: 0.45rem 1.25rem;
         }
 
-        .stButton > button[kind="primary"]:hover {
-            background-color: var(--navy-hover) !important;
-            border-color: var(--navy-hover) !important;
+        [data-baseweb="input"] input::placeholder,
+        [data-baseweb="textarea"] textarea::placeholder {
+            color: var(--navy-muted) !important;
+            -webkit-text-fill-color: var(--navy-muted) !important;
+            opacity: 1 !important;
         }
 
-        .stButton > button[kind="secondary"] {
-            background-color: var(--porcelain) !important;
-            color: var(--navy) !important;
-            border: 1px solid var(--border) !important;
-            border-radius: 3px !important;
+        [data-baseweb="input"] button,
+        [data-baseweb="input"] svg,
+        [data-baseweb="select"] svg,
+        [data-testid="stNumberInput"] button,
+        [data-testid="stNumberInput"] button svg {
+            color: var(--navy-ink) !important;
+            fill: var(--navy-ink) !important;
         }
 
-        .stButton > button[kind="secondary"]:hover {
-            border-color: var(--brass) !important;
-            color: var(--navy) !important;
+        [data-testid="stNumberInput"] button {
+            background-color: #E8DEC7 !important;
+            border-left: 1px solid var(--sky-sidebar) !important;
         }
 
+        [data-baseweb="input"] > div:focus-within,
+        [data-baseweb="select"] > div:focus-within {
+            border-color: var(--beige-accent) !important;
+            box-shadow: 0 0 0 2px rgba(242, 211, 136, 0.55) !important;
+        }
+
+        /* Multiselect selected chips */
+        [data-baseweb="tag"] {
+            background-color: var(--sky-card) !important;
+            border: 1px solid var(--sky-sidebar) !important;
+        }
+
+        [data-baseweb="tag"] span,
+        [data-baseweb="tag"] svg {
+            color: var(--beige) !important;
+            -webkit-text-fill-color: var(--beige) !important;
+            fill: var(--beige) !important;
+        }
+
+        /* Dropdown menu popovers (light background -> dark text) */
+        [data-baseweb="popover"],
+        [data-baseweb="popover"] > div,
+        [data-baseweb="menu"],
+        ul[role="listbox"] {
+            background-color: #FFFFFF !important;
+            color: #000000 !important;
+            border: 1.5px solid var(--sky-sidebar) !important;
+            border-radius: 6px !important;
+        }
+
+        li[role="option"],
+        li[role="option"] * {
+            background-color: #FFFFFF !important;
+            color: #000000 !important;
+            -webkit-text-fill-color: #000000 !important;
+            font-family: Verdana, Geneva, Tahoma, sans-serif !important;
+            font-weight: 600 !important;
+        }
+
+        li[role="option"]:hover,
+        li[role="option"]:hover *,
+        li[role="option"][aria-selected="true"],
+        li[role="option"][aria-selected="true"] * {
+            background-color: #BDE0FA !important;
+            color: #000000 !important;
+            -webkit-text-fill-color: #000000 !important;
+            font-weight: 700 !important;
+        }
+
+        /* FIX 2: HIGH-CONTRAST CALENDAR DATES (force dark text on white/light calendar) */
+        [data-baseweb="calendar"],
+        [data-baseweb="calendar"] > div,
+        [data-baseweb="datepicker"],
+        [data-baseweb="calendar"] [role="grid"],
+        [data-baseweb="calendar"] [role="row"] {
+            background-color: #FFFFFF !important;
+            color: #000000 !important;
+        }
+
+        [data-baseweb="calendar"] *,
+        [data-baseweb="datepicker"] * {
+            color: #000000 !important;
+            -webkit-text-fill-color: #000000 !important;
+            font-family: Verdana, Geneva, Tahoma, sans-serif !important;
+        }
+
+        [data-baseweb="calendar"] button {
+            background-color: #E2E8F0 !important;
+            color: #000000 !important;
+            font-weight: 700 !important;
+            border-radius: 4px !important;
+        }
+
+        [data-baseweb="calendar"] svg {
+            fill: #000000 !important;
+            color: #000000 !important;
+        }
+
+        [data-baseweb="calendar"] [role="gridcell"],
+        [data-baseweb="calendar"] [role="option"] {
+            font-weight: 700 !important;
+            font-size: 0.92rem !important;
+        }
+
+        [data-baseweb="calendar"] [role="gridcell"]:hover,
+        [data-baseweb="calendar"] [role="option"]:hover {
+            background-color: #BDE0FA !important;
+            border-radius: 6px !important;
+        }
+
+        [data-baseweb="calendar"] [aria-selected="true"],
+        [data-baseweb="calendar"] [aria-selected="true"] * {
+            background-color: #0E3A5C !important;
+            color: #FFFFFF !important;
+            -webkit-text-fill-color: #FFFFFF !important;
+            font-weight: 700 !important;
+            border-radius: 6px !important;
+        }
+
+        [data-baseweb="calendar"] [aria-disabled="true"],
+        [data-baseweb="calendar"] [aria-disabled="true"] * {
+            color: #94A3B8 !important;
+            -webkit-text-fill-color: #94A3B8 !important;
+            background-color: transparent !important;
+            font-weight: 400 !important;
+        }
+
+        /* Primary & Secondary Buttons (scoped with :not(:disabled) so disabled seats stay solid gray) */
+        [data-testid="stAppViewContainer"] .stButton > button[kind="primary"]:not(:disabled),
+        div.stFormSubmitButton > button[kind="primary"]:not(:disabled) {
+            background-color: var(--beige-accent) !important;
+            border: 1.5px solid #FFF3D1 !important;
+            border-radius: 6px !important;
+            min-height: 44px !important;
+            padding: 0.48rem 1.25rem !important;
+        }
+
+        [data-testid="stAppViewContainer"] .stButton > button[kind="primary"]:not(:disabled),
+        [data-testid="stAppViewContainer"] .stButton > button[kind="primary"]:not(:disabled) p,
+        div.stFormSubmitButton > button[kind="primary"]:not(:disabled),
+        div.stFormSubmitButton > button[kind="primary"]:not(:disabled) p {
+            color: var(--navy-ink) !important;
+            font-weight: 700 !important;
+        }
+
+        [data-testid="stAppViewContainer"] .stButton > button[kind="primary"]:not(:disabled):hover,
+        div.stFormSubmitButton > button[kind="primary"]:not(:disabled):hover {
+            background-color: #FFFFFF !important;
+            border-color: var(--navy-ink) !important;
+        }
+
+        [data-testid="stAppViewContainer"] .stButton > button[kind="primary"]:not(:disabled):hover p,
+        div.stFormSubmitButton > button[kind="primary"]:not(:disabled):hover p {
+            color: #000000 !important;
+        }
+
+        [data-testid="stAppViewContainer"] .stButton > button[kind="secondary"]:not(:disabled),
+        div.stFormSubmitButton > button[kind="secondary"]:not(:disabled) {
+            background-color: #D8EEFC !important;
+            border: 1.5px solid var(--sky-sidebar) !important;
+            border-radius: 6px !important;
+            min-height: 44px !important;
+        }
+
+        [data-testid="stAppViewContainer"] .stButton > button[kind="secondary"]:not(:disabled),
+        [data-testid="stAppViewContainer"] .stButton > button[kind="secondary"]:not(:disabled) p,
+        div.stFormSubmitButton > button[kind="secondary"]:not(:disabled),
+        div.stFormSubmitButton > button[kind="secondary"]:not(:disabled) p {
+            color: var(--navy-ink) !important;
+            font-weight: 600 !important;
+        }
+
+        [data-testid="stAppViewContainer"] .stButton > button[kind="secondary"]:not(:disabled):hover,
+        div.stFormSubmitButton > button[kind="secondary"]:not(:disabled):hover {
+            background-color: var(--beige-box) !important;
+            border-color: var(--beige-accent) !important;
+        }
+
+        /* FIX 3: Full-size, larger solid gray box for unavailable/disabled seats */
+        [data-testid="stAppViewContainer"] .stButton > button:disabled {
+            background-color: var(--unavail-gray) !important;
+            border: 2px solid var(--unavail-border) !important;
+            border-radius: 6px !important;
+            min-height: 46px !important;
+            width: 100% !important;
+            padding: 0.5rem 0.75rem !important;
+            opacity: 1 !important;
+            cursor: not-allowed !important;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12) !important;
+        }
+
+        [data-testid="stAppViewContainer"] .stButton > button:disabled *,
+        [data-testid="stAppViewContainer"] .stButton > button:disabled p {
+            background-color: transparent !important;
+            color: #F1F5F9 !important;
+            font-weight: 700 !important;
+            text-decoration: line-through !important;
+        }
+
+        /* FIX 4: White / light alert banners (st.info, st.success, st.warning, st.error) -> black/dark text */
+        [data-testid="stAlert"],
+        [data-testid="stAlertContainer"],
+        [data-testid="stNotification"],
+        [data-baseweb="notification"],
+        [role="alert"] {
+            background-color: #FFFFFF !important;
+            border: 2px solid var(--sky-sidebar) !important;
+            border-left: 6px solid var(--beige-accent) !important;
+            border-radius: 6px !important;
+        }
+
+        [data-testid="stAlert"] *,
+        [data-testid="stAlertContainer"] *,
+        [data-testid="stNotification"] *,
+        [data-baseweb="notification"] *,
+        [role="alert"] * {
+            color: #000000 !important;
+            -webkit-text-fill-color: #000000 !important;
+            font-weight: 600 !important;
+        }
+
+        [data-testid="stAlert"] svg,
+        [data-testid="stAlertContainer"] svg,
+        [role="alert"] svg {
+            fill: #0B253A !important;
+            color: #0B253A !important;
+        }
+
+        /* Tabs */
         .stTabs [data-baseweb="tab-list"] {
             gap: 1.5rem;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 2px solid var(--sky-border);
         }
 
-        .stTabs [data-baseweb="tab"] {
-            font-size: 0.86rem;
-            letter-spacing: 0.05em;
+        .stTabs [data-baseweb="tab"],
+        .stTabs [data-baseweb="tab"] p {
+            font-size: 0.88rem !important;
             text-transform: uppercase;
-            color: var(--muted);
-            padding-bottom: 0.65rem;
+            color: var(--beige-muted) !important;
+            padding-bottom: 0.6rem;
+            font-weight: 600 !important;
         }
 
-        .stTabs [aria-selected="true"] {
-            color: var(--navy) !important;
-            border-bottom-color: var(--brass) !important;
-            font-weight: 600;
+        .stTabs [aria-selected="true"],
+        .stTabs [aria-selected="true"] p {
+            color: #FFFFFF !important;
+            border-bottom-color: var(--beige-accent) !important;
+            font-weight: 700 !important;
         }
 
+        /* Metrics & Expanders */
         div[data-testid="stMetric"] {
-            background-color: var(--porcelain);
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            padding: 0.85rem 1rem;
+            background-color: var(--sky-card) !important;
+            border: 1px solid var(--sky-border) !important;
+            border-top: 3px solid var(--beige-accent) !important;
+            border-radius: 6px !important;
+            padding: 0.85rem 1rem !important;
+        }
+
+        div[data-testid="stMetricLabel"] p {
+            color: var(--beige-muted) !important;
+        }
+
+        div[data-testid="stMetricValue"] div {
+            color: var(--beige) !important;
+        }
+
+        [data-testid="stExpander"] {
+            background-color: var(--sky-card) !important;
+            border: 1px solid var(--sky-border) !important;
+            border-radius: 6px !important;
+        }
+
+        [data-testid="stExpander"] summary,
+        [data-testid="stExpander"] summary p,
+        [data-testid="stExpander"] summary svg {
+            color: var(--beige) !important;
+            fill: var(--beige) !important;
+            font-weight: 600 !important;
         }
         </style>
         """,
@@ -263,7 +679,7 @@ def inject_styles() -> None:
 
 
 # =============================================================================
-# SESSION STATE & API CLIENT
+# SESSION STATE, HELPERS & API CLIENT
 # =============================================================================
 
 def init_state() -> None:
@@ -271,13 +687,15 @@ def init_state() -> None:
         "member_logged_in": False,
         "member_username": "",
         "member_section": "Book a Flight",
-        "booking_step": 1,  # 1: Search, 2: Passengers, 3: Seats, 4: Review & Payment, 5: Confirmation
+        "booking_step": 1,
         "search_results": None,
         "selected_flight": None,
         "checkout_id": None,
         "checkout_summary": None,
         "selected_seats": [],
+        "seat_zone_idx": 0,
         "last_confirmation": None,
+        "last_checkout_snapshot": None,
         "admin_logged_in": False,
         "admin_id": "",
         "admin_key": "",
@@ -294,7 +712,9 @@ def reset_booking_flow() -> None:
     st.session_state["checkout_id"] = None
     st.session_state["checkout_summary"] = None
     st.session_state["selected_seats"] = []
+    st.session_state["seat_zone_idx"] = 0
     st.session_state["last_confirmation"] = None
+    st.session_state["last_checkout_snapshot"] = None
 
 
 def api_request(
@@ -352,6 +772,11 @@ def format_inr(amount: Any) -> str:
         return f"INR {amount}"
 
 
+def format_ts(raw: Any) -> str:
+    text = str(raw or "").strip()
+    return text[:19].replace("T", " ") if text else "—"
+
+
 def render_stepper(current_step: int) -> None:
     steps = [
         (1, "1. Flight Search"),
@@ -373,11 +798,129 @@ def render_stepper(current_step: int) -> None:
 
 
 # =============================================================================
-# MEMBER PORTAL - AUTHENTICATION (security_router)
+# STRUCTURED TEMPLATES (NO RAW DICTIONARY / JSON DISPLAY)
 # =============================================================================
 
-def render_member_auth() -> None:
-    st.markdown('<div class="page-title">Member Access</div>', unsafe_allow_html=True)
+def render_booking_template(data: Dict[str, Any]) -> None:
+    active_seats = data.get("seat_numbers", [])
+    cancelled_seats = data.get("cancelled_seats", [])
+    st.markdown(
+        f"""
+        <div class="template-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+                <div>
+                    <div class="template-label">Booking Confirmation Record</div>
+                    <div style="font-size:1.15rem; font-weight:700; margin-top:0.15rem;">
+                        {data.get('booking_id', '—')} &middot; {data.get('flight_id', '—')}
+                    </div>
+                </div>
+                <span class="template-status">{str(data.get('status', 'UNKNOWN')).replace('_', ' ')}</span>
+            </div>
+            <div class="template-grid">
+                <div><div class="template-label">Account</div><div class="template-value">{data.get('username', '—')}</div></div>
+                <div><div class="template-label">Departure Date</div><div class="template-value">{data.get('departure_date', '—')}</div></div>
+                <div><div class="template-label">Cabin &amp; Category</div><div class="template-value">{data.get('seat_type', '—')} &middot; {data.get('passenger_category', 'Normal')}</div></div>
+                <div><div class="template-label">Active Seats</div><div class="template-value">{', '.join(str(s) for s in active_seats) or 'None'}</div></div>
+                <div><div class="template-label">Current Fare</div><div class="template-value">{format_inr(data.get('total_price', 0))}</div></div>
+                <div><div class="template-label">Total Refunded</div><div class="template-value">{format_inr(data.get('total_refund', 0))}</div></div>
+                <div><div class="template-label">Payment ID</div><div class="template-value">{data.get('payment_id', '—')}</div></div>
+                <div><div class="template-label">Checkout ID</div><div class="template-value">{data.get('checkout_id', '—')}</div></div>
+                <div><div class="template-label">Cancelled Seats</div><div class="template-value">{', '.join(str(s) for s in cancelled_seats) or 'None'}</div></div>
+                <div><div class="template-label">Confirmed At</div><div class="template-value">{format_ts(data.get('confirmed_at') or data.get('created_at'))}</div></div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    passengers = data.get("passengers", [])
+    if passengers:
+        st.markdown("**Passenger Allocation**")
+        pax_rows = [
+            {
+                "Seat No.": active_seats[i] if i < len(active_seats) else "—",
+                "Name": p.get("name", "—"),
+                "Age": p.get("age", "—"),
+                "Gender": p.get("gender", "—"),
+            }
+            for i, p in enumerate(passengers)
+            if isinstance(p, dict)
+        ]
+        if pax_rows:
+            st.dataframe(pd.DataFrame(pax_rows), use_container_width=True, hide_index=True)
+
+    history = data.get("cancellation_history", [])
+    if history:
+        st.markdown("**Cancellation History**")
+        hist_rows = []
+        for item in history:
+            if isinstance(item, dict):
+                c_seats = item.get("cancelled_seats", [])
+                hist_rows.append(
+                    {
+                        "Cancelled Seats": ", ".join(str(s) for s in c_seats) if isinstance(c_seats, list) else str(c_seats),
+                        "Days Before Flight": item.get("days_before_flight", "—"),
+                        "Refund Issued": format_inr(item.get("total_refund", item.get("refund_amount", 0))),
+                        "Cancelled On": format_ts(item.get("cancelled_at")),
+                    }
+                )
+        if hist_rows:
+            st.dataframe(pd.DataFrame(hist_rows), use_container_width=True, hide_index=True)
+
+
+def render_payment_template(data: Dict[str, Any]) -> None:
+    st.markdown(
+        f"""
+        <div class="template-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+                <div>
+                    <div class="template-label">Payment Receipt</div>
+                    <div style="font-size:1.15rem; font-weight:700; margin-top:0.15rem;">
+                        {data.get('payment_id', '—')}
+                    </div>
+                </div>
+                <span class="template-status">{str(data.get('status', 'UNKNOWN')).replace('_', ' ')}</span>
+            </div>
+            <div class="template-grid">
+                <div><div class="template-label">Booking ID</div><div class="template-value">{data.get('booking_id', '—')}</div></div>
+                <div><div class="template-label">Checkout ID</div><div class="template-value">{data.get('checkout_id', '—')}</div></div>
+                <div><div class="template-label">Account</div><div class="template-value">{data.get('username', '—')}</div></div>
+                <div><div class="template-label">Payment Method</div><div class="template-value">{data.get('payment_method', '—')}</div></div>
+                <div><div class="template-label">Amount Paid</div><div class="template-value">{format_inr(data.get('amount', 0))}</div></div>
+                <div><div class="template-label">Refunded Amount</div><div class="template-value">{format_inr(data.get('refunded_amount', 0))}</div></div>
+                <div><div class="template-label">Transaction Reference</div><div class="template-value">{data.get('transaction_reference', '—')}</div></div>
+                <div><div class="template-label">Processed At</div><div class="template-value">{format_ts(data.get('created_at'))}</div></div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    refunds = data.get("refund_transactions", [])
+    if refunds:
+        st.markdown("**Refund Transactions**")
+        ref_rows = [
+            {
+                "Refund ID": r.get("refund_id", "—"),
+                "Seat(s)": ", ".join(str(s) for s in r.get("seat_numbers", [])),
+                "Refund %": f"{r.get('refund_percentage', 0)}%",
+                "Refund Amount": format_inr(r.get("amount", 0)),
+                "Days Before Flight": r.get("days_before_flight", "—"),
+                "Processed At": format_ts(r.get("created_at")),
+            }
+            for r in refunds
+            if isinstance(r, dict)
+        ]
+        if ref_rows:
+            st.dataframe(pd.DataFrame(ref_rows), use_container_width=True, hide_index=True)
+
+
+# =============================================================================
+# USER PORTAL - AUTHENTICATION
+# =============================================================================
+
+def render_user_auth() -> None:
+    st.markdown('<div class="page-title">User Portal</div>', unsafe_allow_html=True)
     st.markdown(
         '<div class="page-subtitle">Sign in to search flights, complete bookings, and manage reservations.</div>',
         unsafe_allow_html=True,
@@ -486,7 +1029,7 @@ def render_member_auth() -> None:
 
 
 # =============================================================================
-# MEMBER PORTAL - STRICT BOOKING SEQUENCE
+# USER PORTAL - STRICT BOOKING SEQUENCE
 # =============================================================================
 
 def render_step_1_search() -> None:
@@ -550,14 +1093,14 @@ def render_step_1_search() -> None:
                         <div>
                             <div class="flight-meta">{fl['airline']} &middot; {fl['flight_id']} &middot; {fl['layover']}</div>
                             <div class="flight-time">{fl['departure_time']} &rarr; {fl['arrival_time']}</div>
-                            <div style="font-size:0.85rem; color:#5F6368;">
+                            <div style="font-size:0.84rem; color:#E6DEC8;">
                                 Duration: {fl['duration']} &nbsp;&middot;&nbsp; Available Seats: {fl['available_seats']} &nbsp;&middot;&nbsp; Baggage: {fl['baggage_type_selected']}
                             </div>
                         </div>
                         <div style="text-align:right;">
                             <div class="flight-meta">Total ({results['num_passengers']} pax)</div>
                             <div class="flight-price">{format_inr(fl['total_price'])}</div>
-                            <div style="font-size:0.82rem; color:#5F6368;">{format_inr(fl['price'])} per passenger</div>
+                            <div style="font-size:0.82rem; color:#E6DEC8;">{format_inr(fl['price'])} per passenger</div>
                         </div>
                     </div>
                 </div>
@@ -579,6 +1122,8 @@ def render_step_1_search() -> None:
                         **fl,
                         "num_passengers": int(results["num_passengers"]),
                     }
+                    st.session_state["selected_seats"] = []
+                    st.session_state["seat_zone_idx"] = 0
                     st.session_state["booking_step"] = 2
                     st.rerun()
                 else:
@@ -596,10 +1141,10 @@ def render_step_2_passengers() -> None:
         f"""
         <div class="card">
             <div class="flight-meta">Selected Itinerary</div>
-            <div style="font-size:1.05rem; font-weight:600; color:#16263B; margin-top:0.2rem;">
+            <div style="font-size:1.05rem; font-weight:700; color:#F7F1E1; margin-top:0.2rem;">
                 {fl['flight_id']} &middot; {fl['airline']} &mdash; {fl['origin']} to {fl['destination']} on {fl['departure_date']}
             </div>
-            <div style="font-size:0.88rem; color:#5F6368; margin-top:0.25rem;">
+            <div style="font-size:0.86rem; color:#E6DEC8; margin-top:0.25rem;">
                 Cabin: {fl['seat_type_selected']} &middot; Category: {fl['passengercategory']} &middot;
                 Passengers: {fl['num_passengers']} &middot; Total Fare: {format_inr(fl['total_price'])}
             </div>
@@ -649,6 +1194,7 @@ def render_step_2_passengers() -> None:
         if ok:
             st.session_state["checkout_id"] = res["checkout_id"]
             st.session_state["checkout_summary"] = res
+            st.session_state["selected_seats"] = []
             st.session_state["booking_step"] = 3
             st.rerun()
         else:
@@ -673,26 +1219,118 @@ def render_step_3_seats() -> None:
 
     needed = int(fl["num_passengers"])
     total_seats = int(seat_map["total_seats"])
-    booked_set = set(seat_map["booked_seats"])
-    available_options = [s for s in range(1, total_seats + 1) if s not in booked_set]
+    booked_set = {int(s) for s in seat_map["booked_seats"]}
+    is_business = str(seat_map["seat_type"]).strip().lower() == "business"
+
+    selected_seats: List[int] = [
+        int(s) for s in st.session_state.get("selected_seats", []) if int(s) not in booked_set
+    ]
+    st.session_state["selected_seats"] = selected_seats
 
     m1, m2, m3, m4 = st.columns(4)
     m1.metric("Checkout ID", checkout_id)
     m2.metric("Cabin", seat_map["seat_type"])
     m3.metric("Available Seats", seat_map["available_count"])
-    m4.metric("Seats Required", needed)
+    m4.metric("Selected", f"{len(selected_seats)} / {needed}")
 
-    if booked_set:
-        st.caption(f"Currently occupied seats: {', '.join(str(s) for s in sorted(booked_set))}")
-
-    selected_seats = st.multiselect(
-        f"Select exactly {needed} seat number(s)",
-        options=available_options,
-        default=st.session_state.get("selected_seats", [])[:needed]
-        if all(s in available_options for s in st.session_state.get("selected_seats", []))
-        else [],
-        max_selections=needed,
+    st.markdown(
+        """
+        <div class="seat-legend">
+            <span><span class="seat-swatch" style="background:#D8EEFC; border:1px solid #0E3A5C;"></span>Available</span>
+            <span><span class="seat-swatch" style="background:#F2D388; border:1px solid #FFF3D1;"></span>Selected</span>
+            <span><span class="seat-swatch" style="background:#707E8C; border:1px solid #3B4754;"></span>Unavailable</span>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
+
+    seats_per_row = 4 if is_business else 6
+    rows_per_zone = 8
+    seats_per_zone = seats_per_row * rows_per_zone
+    num_zones = max(1, (total_seats + seats_per_zone - 1) // seats_per_zone)
+
+    zone_labels = []
+    for z in range(num_zones):
+        z_start = z * seats_per_zone + 1
+        z_end = min(total_seats, (z + 1) * seats_per_zone)
+        name = "Forward" if z == 0 else ("Aft" if z == num_zones - 1 else f"Mid {z}")
+        zone_labels.append(f"{name} ({z_start}–{z_end})")
+
+    if num_zones > 1:
+        chosen_zone = st.radio(
+            "Cabin Section",
+            zone_labels,
+            index=min(st.session_state.get("seat_zone_idx", 0), num_zones - 1),
+            horizontal=True,
+        )
+        zone_idx = zone_labels.index(chosen_zone)
+        st.session_state["seat_zone_idx"] = zone_idx
+    else:
+        zone_idx = 0
+
+    if is_business:
+        hdr_cols = st.columns([0.5, 1, 1, 0.45, 1, 1])
+        hdr_labels = ["ROW", "A", "B", "", "C", "D"]
+        slot_positions = [1, 2, 4, 5]
+    else:
+        hdr_cols = st.columns([0.55, 1, 1, 1, 0.4, 1, 1, 1])
+        hdr_labels = ["ROW", "A", "B", "C", "", "D", "E", "F"]
+        slot_positions = [1, 2, 3, 5, 6, 7]
+
+    for col, lbl in zip(hdr_cols, hdr_labels):
+        col.markdown(
+            f"<div style='text-align:center; font-size:0.75rem; font-weight:700; color:#F7F1E1; margin-bottom:0.3rem;'>{lbl}</div>",
+            unsafe_allow_html=True,
+        )
+
+    start_seat = zone_idx * seats_per_zone + 1
+    end_seat = min(total_seats, (zone_idx + 1) * seats_per_zone)
+    cursor = start_seat
+
+    while cursor <= end_seat:
+        row_num = ((cursor - 1) // seats_per_row) + 1
+        row_cols = st.columns([0.5, 1, 1, 0.45, 1, 1] if is_business else [0.55, 1, 1, 1, 0.4, 1, 1, 1])
+        row_cols[0].markdown(
+            f"<div style='text-align:center; padding-top:0.65rem; font-size:0.8rem; font-weight:700; color:#F7F1E1;'>{row_num:02d}</div>",
+            unsafe_allow_html=True,
+        )
+
+        for pos in slot_positions:
+            if cursor > end_seat:
+                break
+            s_num = cursor
+            cursor += 1
+            is_booked = s_num in booked_set
+            is_selected = s_num in selected_seats
+
+            with row_cols[pos]:
+                if is_booked:
+                    st.button(
+                        f"{s_num}",
+                        key=f"seat_unavail_{s_num}",
+                        disabled=True,
+                        use_container_width=True,
+                    )
+                else:
+                    btn_label = f"✓ {s_num}" if is_selected else f"{s_num}"
+                    if st.button(
+                        btn_label,
+                        key=f"seat_pick_{s_num}",
+                        type="primary" if is_selected else "secondary",
+                        use_container_width=True,
+                    ):
+                        if is_selected:
+                            selected_seats.remove(s_num)
+                        else:
+                            if len(selected_seats) >= needed:
+                                selected_seats.pop(0)
+                            selected_seats.append(s_num)
+                        st.session_state["selected_seats"] = sorted(selected_seats)
+                        st.rerun()
+
+    st.markdown("<div style='height:0.75rem;'></div>", unsafe_allow_html=True)
+    if selected_seats:
+        st.info(f"Selected Seat(s): {', '.join(str(s) for s in selected_seats)}")
 
     col_back, col_next = st.columns([1, 3])
     with col_back:
@@ -733,14 +1371,14 @@ def render_step_4_review_payment() -> None:
         f"""
         <div class="card">
             <div class="flight-meta">Checkout Summary &middot; {checkout['checkout_id']}</div>
-            <div style="font-size:1.15rem; font-weight:600; color:#16263B; margin-top:0.25rem;">
+            <div style="font-size:1.15rem; font-weight:700; color:#F7F1E1; margin-top:0.25rem;">
                 Flight {checkout['flight_id']} &mdash; Departure {checkout['departure_date']}
             </div>
-            <div style="font-size:0.9rem; color:#5F6368; margin-top:0.3rem;">
+            <div style="font-size:0.88rem; color:#E6DEC8; margin-top:0.3rem;">
                 Cabin: {checkout['seat_type']} &middot; Category: {checkout.get('passenger_category', 'Normal')} &middot;
                 Seats: {', '.join(str(s) for s in checkout.get('seat_numbers', []))}
             </div>
-            <div style="margin-top:0.8rem; font-family:'Cormorant Garamond', Georgia, serif; font-size:1.65rem; font-weight:700; color:#16263B;">
+            <div style="margin-top:0.8rem; font-size:1.45rem; font-weight:700; color:#F2D388;">
                 Total Payable: {format_inr(checkout.get('total_fare', checkout.get('total_price', 0)))}
             </div>
         </div>
@@ -750,20 +1388,12 @@ def render_step_4_review_payment() -> None:
 
     pax_df = pd.DataFrame(checkout.get("passengers", []))
     if not pax_df.empty:
-        pax_df.insert(0, "Seat", checkout.get("seat_numbers", [])[: len(pax_df)])
+        pax_df.insert(0, "Seat No.", checkout.get("seat_numbers", [])[: len(pax_df)])
         st.dataframe(pax_df, use_container_width=True, hide_index=True)
 
     st.markdown("#### Payment")
     with st.form("payment_form"):
-        c1, c2 = st.columns(2)
-        with c1:
-            method = st.selectbox("Payment Method", ["UPI", "Card", "Net Banking", "Wallet"])
-        with c2:
-            outcome = st.radio(
-                "Payment Simulation",
-                ["Approve Payment", "Simulate Failure"],
-                horizontal=True,
-            )
+        method = st.selectbox("Payment Method", ["UPI", "Card", "Net Banking", "Wallet"])
         col_back, col_pay = st.columns([1, 3])
         with col_back:
             back_btn = st.form_submit_button("Modify Seats")
@@ -780,12 +1410,13 @@ def render_step_4_review_payment() -> None:
             f"/passenger/checkouts/{checkout_id}/payment",
             json_body={
                 "payment_method": method,
-                "simulate_success": outcome == "Approve Payment",
+                "simulate_success": True,
             },
         )
         if ok:
             if res.get("status") == "CONFIRMED":
                 st.session_state["last_confirmation"] = res
+                st.session_state["last_checkout_snapshot"] = checkout
                 st.session_state["booking_step"] = 5
                 st.rerun()
             else:
@@ -796,6 +1427,7 @@ def render_step_4_review_payment() -> None:
 
 def render_step_5_confirmation() -> None:
     conf = st.session_state.get("last_confirmation")
+    snap = st.session_state.get("last_checkout_snapshot") or {}
     if not conf:
         reset_booking_flow()
         st.rerun()
@@ -804,37 +1436,62 @@ def render_step_5_confirmation() -> None:
     payment = conf.get("payment", {})
     st.markdown(
         f"""
-        <div class="card" style="border-left: 4px solid #9A7B4F;">
-            <span class="badge">Booking Confirmed</span>
-            <h3 style="margin-top:0.6rem; margin-bottom:0.35rem;">Reservation Reference: {conf.get('booking_id')}</h3>
-            <div style="font-size:0.92rem; color:#5F6368;">
-                Checkout ID: {conf.get('checkout_id')} &middot;
-                Payment ID: {payment.get('payment_id')} &middot;
-                Method: {payment.get('payment_method')} &middot;
-                Amount Paid: {format_inr(payment.get('amount', 0))}
+        <div class="success-banner">
+            <span class="badge-success">Booking Successful</span>
+            <h2 style="margin-top:0.65rem; margin-bottom:0.25rem; color:#F7F1E1 !important;">
+                Your Flight Reservation is Confirmed
+            </h2>
+            <p style="font-size:0.92rem; color:#E6DEC8; margin-bottom:1.1rem;">
+                Your payment has been processed and your electronic ticket has been issued.
+            </p>
+            <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:1rem; padding-top:0.85rem; border-top:1px solid #5EEAD4;">
+                <div>
+                    <div class="flight-meta">Booking ID</div>
+                    <div style="font-size:1rem; font-weight:700; color:#F7F1E1;">{conf.get('booking_id')}</div>
+                </div>
+                <div>
+                    <div class="flight-meta">Payment ID</div>
+                    <div style="font-size:1rem; font-weight:700; color:#F7F1E1;">{payment.get('payment_id', '—')}</div>
+                </div>
+                <div>
+                    <div class="flight-meta">Flight &amp; Date</div>
+                    <div style="font-size:1rem; font-weight:700; color:#F7F1E1;">{snap.get('flight_id', '—')} &middot; {snap.get('departure_date', '—')}</div>
+                </div>
+                <div>
+                    <div class="flight-meta">Amount Paid ({payment.get('payment_method', '—')})</div>
+                    <div style="font-size:1rem; font-weight:700; color:#5EEAD4;">{format_inr(payment.get('amount', 0))}</div>
+                </div>
             </div>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
+    passengers = snap.get("passengers", [])
+    seats = snap.get("seat_numbers", [])
+    if passengers:
+        st.markdown("#### Confirmed Passenger & Seat Allocation")
+        pax_df = pd.DataFrame(passengers)
+        pax_df.insert(0, "Seat No.", seats[: len(pax_df)])
+        st.dataframe(pax_df, use_container_width=True, hide_index=True)
+
     c1, c2 = st.columns([1, 1])
     with c1:
-        if st.button("Book Another Flight", type="primary"):
+        if st.button("Book Another Flight", type="primary", use_container_width=True):
             reset_booking_flow()
             st.rerun()
     with c2:
-        if st.button("View My Bookings"):
+        if st.button("View My Bookings", use_container_width=True):
             reset_booking_flow()
             st.session_state["member_section"] = "My Bookings & Cancellations"
             st.rerun()
 
 
 # =============================================================================
-# MEMBER PORTAL - BOOKINGS & CANCELLATION (passenger_router + cancellation_router)
+# USER PORTAL - BOOKINGS & CANCELLATION
 # =============================================================================
 
-def render_member_bookings() -> None:
+def render_user_bookings() -> None:
     st.markdown('<div class="page-title">My Bookings & Cancellations</div>', unsafe_allow_html=True)
     st.markdown(
         '<div class="page-subtitle">Review confirmed reservations, inspect payment receipts, or cancel individual seats.</div>',
@@ -860,10 +1517,10 @@ def render_member_bookings() -> None:
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
                             <div>
                                 <span class="badge">{bkg.get('status')}</span>
-                                <div style="font-size:1.05rem; font-weight:600; color:#16263B; margin-top:0.35rem;">
+                                <div style="font-size:1.05rem; font-weight:700; color:#F7F1E1; margin-top:0.35rem;">
                                     {bid} &middot; {bkg.get('flight_id')} &mdash; {bkg.get('departure_date')}
                                 </div>
-                                <div style="font-size:0.86rem; color:#5F6368; margin-top:0.2rem;">
+                                <div style="font-size:0.85rem; color:#E6DEC8; margin-top:0.2rem;">
                                     Cabin: {bkg.get('seat_type')} &middot; Active Seats: {', '.join(str(s) for s in active_seats) or 'None'} &middot;
                                     Payment ID: {bkg.get('payment_id')}
                                 </div>
@@ -871,7 +1528,7 @@ def render_member_bookings() -> None:
                             <div style="text-align:right;">
                                 <div class="flight-meta">Current Fare</div>
                                 <div class="flight-price">{format_inr(bkg.get('total_price', 0))}</div>
-                                <div style="font-size:0.82rem; color:#5F6368;">Refunded: {format_inr(bkg.get('total_refund', 0))}</div>
+                                <div style="font-size:0.82rem; color:#E6DEC8;">Refunded: {format_inr(bkg.get('total_refund', 0))}</div>
                             </div>
                         </div>
                     </div>
@@ -882,7 +1539,14 @@ def render_member_bookings() -> None:
                 with st.expander(f"Manage Reservation {bid}"):
                     pax = bkg.get("passengers", [])
                     if pax:
-                        st.dataframe(pd.DataFrame(pax), use_container_width=True, hide_index=True)
+                        st.markdown("**Passenger & Seat Allocation**")
+                        pax_df = pd.DataFrame(pax)
+                        seat_col = [
+                            active_seats[i] if i < len(active_seats) else "Cancelled"
+                            for i in range(len(pax_df))
+                        ]
+                        pax_df.insert(0, "Seat No.", seat_col)
+                        st.dataframe(pax_df, use_container_width=True, hide_index=True)
 
                     if active_seats:
                         st.markdown("**Cancel Tickets**")
@@ -902,7 +1566,7 @@ def render_member_bookings() -> None:
                                 )
                                 if c_ok:
                                     st.success(
-                                        f"Cancelled seats {c_res['cancelled_seats']}. "
+                                        f"Cancelled seat(s) {', '.join(str(s) for s in c_res['cancelled_seats'])}. "
                                         f"Refund issued: {format_inr(c_res['total_refund'])} "
                                         f"({c_res['days_before_flight']} days before departure)."
                                     )
@@ -910,9 +1574,23 @@ def render_member_bookings() -> None:
                                 else:
                                     st.error(c_res)
 
-                    if bkg.get("cancellation_history"):
-                        st.markdown("**Cancellation History**")
-                        st.json(bkg["cancellation_history"])
+                    history = bkg.get("cancellation_history", [])
+                    if history:
+                        st.markdown("**Cancellation Summary**")
+                        hist_rows = []
+                        for item in history:
+                            if isinstance(item, dict):
+                                c_seats = item.get("cancelled_seats", [])
+                                seat_str = ", ".join(str(s) for s in c_seats) if isinstance(c_seats, list) else str(c_seats)
+                                hist_rows.append(
+                                    {
+                                        "Cancelled Seats": seat_str,
+                                        "Refund Issued": format_inr(item.get("refund_amount", item.get("total_refund", 0))),
+                                        "Cancelled On": format_ts(item.get("cancelled_at")),
+                                    }
+                                )
+                        if hist_rows:
+                            st.dataframe(pd.DataFrame(hist_rows), use_container_width=True, hide_index=True)
 
     st.markdown('<hr class="gold-rule">', unsafe_allow_html=True)
     c1, c2 = st.columns(2)
@@ -921,8 +1599,8 @@ def render_member_bookings() -> None:
         bid_lookup = st.text_input("Booking ID", placeholder="BKG-...")
         if st.button("Retrieve Booking"):
             ok, data = api_request("GET", f"/passenger/bookings/{bid_lookup.strip()}")
-            if ok:
-                st.json(data)
+            if ok and isinstance(data, dict):
+                render_booking_template(data)
             else:
                 st.error(data)
     with c2:
@@ -930,14 +1608,14 @@ def render_member_bookings() -> None:
         pid_lookup = st.text_input("Payment ID", placeholder="PAY-...")
         if st.button("Retrieve Payment"):
             ok, data = api_request("GET", f"/passenger/payments/{pid_lookup.strip()}")
-            if ok:
-                st.json(data)
+            if ok and isinstance(data, dict):
+                render_payment_template(data)
             else:
                 st.error(data)
 
 
 # =============================================================================
-# ADMINISTRATOR PORTAL (flight_update, fest_admin, passenger_module.admin_router)
+# ADMINISTRATOR PORTAL
 # =============================================================================
 
 def render_admin_login() -> None:
@@ -978,7 +1656,6 @@ def render_admin_dashboard() -> None:
         ["Flights", "Holiday Dates", "Booking Records", "Payment Records"]
     )
 
-    # --- TAB 1: FLIGHTS (flight_update.py) ---
     with tab_flights:
         c1, c2, c3 = st.columns(3)
         with c1:
@@ -1117,7 +1794,6 @@ def render_admin_dashboard() -> None:
                 else:
                     st.error(res)
 
-    # --- TAB 2: HOLIDAY DATES (fest_admin.py) ---
     with tab_holidays:
         ok, holidays = api_request("GET", "/admin/holidays/all_holidays", as_admin=True)
         if ok and isinstance(holidays, dict):
@@ -1199,7 +1875,6 @@ def render_admin_dashboard() -> None:
                 else:
                     st.error(res)
 
-    # --- TAB 3: BOOKING RECORDS (passenger_module.admin_router) ---
     with tab_bookings:
         status_filter = st.selectbox(
             "Filter by Status",
@@ -1239,14 +1914,13 @@ def render_admin_dashboard() -> None:
                         f"/admin/booking-records/{inspect_id}",
                         as_admin=True,
                     )
-                    if d_ok:
-                        st.json(d_res)
+                    if d_ok and isinstance(d_res, dict):
+                        render_booking_template(d_res)
                     else:
                         st.error(d_res)
         else:
             st.error(res)
 
-    # --- TAB 4: PAYMENT RECORDS (passenger_module.admin_router) ---
     with tab_payments:
         pay_filter = st.selectbox(
             "Filter by Status",
@@ -1268,7 +1942,7 @@ def render_admin_dashboard() -> None:
                         "Amount (INR)": p.get("amount"),
                         "Refunded (INR)": p.get("refunded_amount", 0),
                         "Status": p.get("status"),
-                        "Timestamp": p.get("created_at"),
+                        "Timestamp": format_ts(p.get("created_at")),
                     }
                     for p in payments
                 ]
@@ -1284,8 +1958,8 @@ def render_admin_dashboard() -> None:
                         f"/admin/payment-records/{inspect_pid}",
                         as_admin=True,
                     )
-                    if p_ok:
-                        st.json(p_res)
+                    if p_ok and isinstance(p_res, dict):
+                        render_payment_template(p_res)
                     else:
                         st.error(p_res)
         else:
@@ -1303,8 +1977,8 @@ def main() -> None:
     with st.sidebar:
         st.markdown(
             """
-            <div style="padding: 0.4rem 0 1rem 0; border-bottom: 1px solid rgba(154,123,79,0.45); margin-bottom: 1.2rem;">
-                <div style="font-family:'Cormorant Garamond', Georgia, serif; font-size:1.55rem; font-weight:600; letter-spacing:0.03em; color:#F7F5F0;">
+            <div style="padding: 0.4rem 0 1rem 0; border-bottom: 1px solid #5BA4D6; margin-bottom: 1.2rem;">
+                <div style="font-family: Verdana, Geneva, Tahoma, sans-serif; font-size:1.3rem; font-weight:700; color:#F7F1E1;">
                     Flight Booking System
                 </div>
             </div>
@@ -1312,9 +1986,9 @@ def main() -> None:
             unsafe_allow_html=True,
         )
 
-        portal = st.radio("Portal", ["Member Portal", "Administrator Portal"], index=0)
+        portal = st.radio("Portal", ["User Portal", "Administrator Portal"], index=0)
 
-        if portal == "Member Portal" and st.session_state["member_logged_in"]:
+        if portal == "User Portal" and st.session_state["member_logged_in"]:
             st.markdown("---")
             st.caption(f"Signed in as: {st.session_state['member_username']}")
             nav = st.radio(
@@ -1339,9 +2013,9 @@ def main() -> None:
                 st.session_state["admin_key"] = ""
                 st.rerun()
 
-    if portal == "Member Portal":
+    if portal == "User Portal":
         if not st.session_state["member_logged_in"]:
-            render_member_auth()
+            render_user_auth()
         elif st.session_state["member_section"] == "Book a Flight":
             st.markdown('<div class="page-title">Flight Reservation</div>', unsafe_allow_html=True)
             st.markdown(
@@ -1361,7 +2035,7 @@ def main() -> None:
             elif step == 5:
                 render_step_5_confirmation()
         else:
-            render_member_bookings()
+            render_user_bookings()
     else:
         if not st.session_state["admin_logged_in"]:
             render_admin_login()

@@ -8077,9 +8077,11 @@
     },
     "2026-11-27": {
         "FLIGHT-001": {
-            "available_seats_economy": 153,
+            "available_seats_economy": 152,
             "available_seats_business": 8,
-            "booked_seats_economy": [],
+            "booked_seats_economy": [
+                4
+            ],
             "booked_seats_business": [
                 10,
                 11,
@@ -8089,10 +8091,17 @@
             "total_seats_business": 11
         },
         "FLIGHT-002": {
-            "available_seats_economy": 119,
-            "available_seats_business": 4,
-            "booked_seats_economy": [],
-            "booked_seats_business": []
+            "available_seats_economy": 118,
+            "available_seats_business": 2,
+            "booked_seats_economy": [
+                9
+            ],
+            "booked_seats_business": [
+                1,
+                2
+            ],
+            "total_seats_economy": 119,
+            "total_seats_business": 4
         },
         "FLIGHT-003": {
             "available_seats_economy": 148,
@@ -9447,9 +9456,11 @@
             "booked_seats_business": []
         },
         "FLIGHT-004": {
-            "available_seats_economy": 149,
+            "available_seats_economy": 148,
             "available_seats_business": 8,
-            "booked_seats_economy": [],
+            "booked_seats_economy": [
+                20
+            ],
             "booked_seats_business": []
         },
         "FLIGHT-005": {
@@ -35006,10 +35017,14 @@
     },
     "2026-12-17": {
         "FLIGHT-001": {
-            "available_seats_economy": 153,
+            "available_seats_economy": 152,
             "available_seats_business": 11,
-            "booked_seats_economy": [],
-            "booked_seats_business": []
+            "booked_seats_economy": [
+                23
+            ],
+            "booked_seats_business": [],
+            "total_seats_economy": 153,
+            "total_seats_business": 11
         },
         "FLIGHT-002": {
             "available_seats_economy": 119,
@@ -35948,9 +35963,13 @@
             "booked_seats_business": []
         },
         "FLIGHT-158": {
-            "available_seats_economy": 226,
+            "available_seats_economy": 223,
             "available_seats_business": 34,
-            "booked_seats_economy": [],
+            "booked_seats_economy": [
+                56,
+                62,
+                69
+            ],
             "booked_seats_business": []
         },
         "FLIGHT-159": {
@@ -36370,10 +36389,16 @@
             "booked_seats_business": []
         },
         "FLIGHT-004": {
-            "available_seats_economy": 149,
+            "available_seats_economy": 146,
             "available_seats_business": 8,
-            "booked_seats_economy": [],
-            "booked_seats_business": []
+            "booked_seats_economy": [
+                119,
+                112,
+                113
+            ],
+            "booked_seats_business": [],
+            "total_seats_economy": 149,
+            "total_seats_business": 8
         },
         "FLIGHT-005": {
             "available_seats_economy": 154,
@@ -46371,10 +46396,14 @@
             "booked_seats_business": []
         },
         "FLIGHT-100": {
-            "available_seats_economy": 246,
+            "available_seats_economy": 245,
             "available_seats_business": 38,
-            "booked_seats_economy": [],
-            "booked_seats_business": []
+            "booked_seats_economy": [
+                1
+            ],
+            "booked_seats_business": [],
+            "total_seats_economy": 246,
+            "total_seats_business": 38
         },
         "FLIGHT-101": {
             "available_seats_economy": 239,
