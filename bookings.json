@@ -1,8 +1,8 @@
 [
     {
-        "booking_id": "BKG-C287043079D2",
-        "checkout_id": "CHK-C26CDB0F534C",
-        "username": "aarav_test",
+        "booking_id": "BKG-D9A44AD71711",
+        "checkout_id": "CHK-82C5A3A98BFB",
+        "username": "aarav_cc11ab",
         "flight_id": "FLIGHT-001",
         "departure_date": "2027-01-20",
         "seat_type": "Economy",
@@ -15,10 +15,10 @@
         "original_passenger_count": 2,
         "original_total_price": 9600,
         "currency": "INR",
-        "payment_id": "PAY-F494A247D106",
+        "payment_id": "PAY-65D4CB211EAF",
         "status": "CANCELLED",
-        "created_at": "2026-12-10T19:04:09.419133+00:00",
-        "confirmed_at": "2026-12-10T19:04:09.419163+00:00",
+        "created_at": "2026-12-10T19:30:28.288878+00:00",
+        "confirmed_at": "2026-12-10T19:30:28.288907+00:00",
         "cancelled_seats": [
             1,
             2
@@ -39,7 +39,7 @@
                     }
                 ],
                 "total_refund": 3840.0,
-                "cancelled_at": "2026-12-10T19:04:09.666311+00:00"
+                "cancelled_at": "2026-12-10T19:30:28.558531+00:00"
             },
             {
                 "cancelled_seats": [
@@ -55,7 +55,7 @@
                     }
                 ],
                 "total_refund": 3840.0,
-                "cancelled_at": "2026-12-10T19:04:09.840692+00:00"
+                "cancelled_at": "2026-12-10T19:30:28.726765+00:00"
             }
         ]
     }
