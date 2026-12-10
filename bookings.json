@@ -1,163 +1,62 @@
 [
     {
-        "booking_id": "BKG-03DC9FEDD31D",
-        "checkout_id": "CHK-2829C57E0967",
-        "username": "guest",
-        "flight_id": "FLIGHT-002",
-        "departure_date": "2026-12-12",
+        "booking_id": "BKG-C287043079D2",
+        "checkout_id": "CHK-C26CDB0F534C",
+        "username": "aarav_test",
+        "flight_id": "FLIGHT-001",
+        "departure_date": "2027-01-20",
         "seat_type": "Economy",
         "passenger_category": "Normal",
-        "passenger_count": 2,
-        "passengers": [
-            {
-                "name": "Aarav Sharma",
-                "age": 18,
-                "gender": "Male"
-            },
-            {
-                "name": "Riya Verma",
-                "age": 21,
-                "gender": "Female"
-            }
-        ],
-        "seat_numbers": [
+        "passenger_count": 0,
+        "passengers": [],
+        "seat_numbers": [],
+        "total_fare": 9600,
+        "total_price": 0.0,
+        "original_passenger_count": 2,
+        "original_total_price": 9600,
+        "currency": "INR",
+        "payment_id": "PAY-F494A247D106",
+        "status": "CANCELLED",
+        "created_at": "2026-12-10T19:04:09.419133+00:00",
+        "confirmed_at": "2026-12-10T19:04:09.419163+00:00",
+        "cancelled_seats": [
             1,
             2
         ],
-        "total_fare": 12012,
-        "total_price": 12012,
-        "original_passenger_count": 2,
-        "original_total_price": 12012,
-        "currency": "INR",
-        "payment_id": "PAY-8B3241B44E99",
-        "status": "CONFIRMED",
-        "created_at": "2026-11-20T11:05:33.885347+00:00",
-        "confirmed_at": "2026-11-20T11:06:44.533309+00:00",
-        "cancelled_seats": [],
-        "total_refund": 0,
-        "cancellation_history": []
-    },
-    {
-        "booking_id": "BKG-1B2E324BB4C5",
-        "checkout_id": "CHK-CC9050E5997D",
-        "username": "vansh",
-        "flight_id": "FLIGHT-001",
-        "departure_date": "2026-11-27",
-        "seat_type": "Business",
-        "passenger_category": "Normal",
-        "passenger_count": 1,
-        "passengers": [
-            {
-                "name": "ef",
-                "age": 25,
-                "gender": "Male"
-            }
-        ],
-        "seat_numbers": [
-            10
-        ],
-        "total_fare": 81000,
-        "total_price": 27000.0,
-        "original_passenger_count": 3,
-        "original_total_price": 81000,
-        "currency": "INR",
-        "payment_id": "PAY-4285CA6FDB51",
-        "status": "PARTIALLY_CANCELLED",
-        "created_at": "2026-11-20T19:49:03.112482+00:00",
-        "confirmed_at": "2026-11-20T19:49:03.112548+00:00",
-        "cancelled_seats": [
-            8,
-            9
-        ],
-        "total_refund": 21600.0,
+        "total_refund": 7680.0,
         "cancellation_history": [
             {
                 "cancelled_seats": [
-                    8,
-                    9
+                    1
                 ],
-                "days_before_flight": 7,
+                "days_before_flight": 41,
                 "refund_details": [
                     {
-                        "seat_number": 8,
-                        "ticket_price": 27000.0,
-                        "refund_percentage": 40,
-                        "refund_amount": 10800.0
-                    },
-                    {
-                        "seat_number": 9,
-                        "ticket_price": 27000.0,
-                        "refund_percentage": 40,
-                        "refund_amount": 10800.0
+                        "seat_number": 1,
+                        "ticket_price": 4800.0,
+                        "refund_percentage": 80,
+                        "refund_amount": 3840.0
                     }
                 ],
-                "total_refund": 21600.0,
-                "cancelled_at": "2026-11-20T19:51:09.318263+00:00"
+                "total_refund": 3840.0,
+                "cancelled_at": "2026-12-10T19:04:09.666311+00:00"
+            },
+            {
+                "cancelled_seats": [
+                    2
+                ],
+                "days_before_flight": 41,
+                "refund_details": [
+                    {
+                        "seat_number": 2,
+                        "ticket_price": 4800.0,
+                        "refund_percentage": 80,
+                        "refund_amount": 3840.0
+                    }
+                ],
+                "total_refund": 3840.0,
+                "cancelled_at": "2026-12-10T19:04:09.840692+00:00"
             }
         ]
-    },
-    {
-        "booking_id": "BKG-F10AF6F0B037",
-        "checkout_id": "CHK-200B2909AA9F",
-        "username": "vansh",
-        "flight_id": "FLIGHT-001",
-        "departure_date": "2026-11-27",
-        "seat_type": "Business",
-        "passenger_category": "Normal",
-        "passenger_count": 1,
-        "passengers": [
-            {
-                "name": "qws",
-                "age": 25,
-                "gender": "Male"
-            }
-        ],
-        "seat_numbers": [
-            11
-        ],
-        "total_fare": 27000,
-        "total_price": 27000,
-        "original_passenger_count": 1,
-        "original_total_price": 27000,
-        "currency": "INR",
-        "payment_id": "PAY-C7FC51E40F21",
-        "status": "CONFIRMED",
-        "created_at": "2026-11-20T19:50:33.344496+00:00",
-        "confirmed_at": "2026-11-20T19:50:33.344516+00:00",
-        "cancelled_seats": [],
-        "total_refund": 0,
-        "cancellation_history": []
-    },
-    {
-        "booking_id": "BKG-9DB98234FC43",
-        "checkout_id": "CHK-59067F10547D",
-        "username": "vansh",
-        "flight_id": "FLIGHT-001",
-        "departure_date": "2026-11-27",
-        "seat_type": "Business",
-        "passenger_category": "Normal",
-        "passenger_count": 1,
-        "passengers": [
-            {
-                "name": "wqdfegbgnh",
-                "age": 25,
-                "gender": "Male"
-            }
-        ],
-        "seat_numbers": [
-            8
-        ],
-        "total_fare": 27000,
-        "total_price": 27000,
-        "original_passenger_count": 1,
-        "original_total_price": 27000,
-        "currency": "INR",
-        "payment_id": "PAY-BCE954517D4D",
-        "status": "CONFIRMED",
-        "created_at": "2026-11-20T19:51:55.958241+00:00",
-        "confirmed_at": "2026-11-20T19:51:55.958259+00:00",
-        "cancelled_seats": [],
-        "total_refund": 0,
-        "cancellation_history": []
     }
 ]

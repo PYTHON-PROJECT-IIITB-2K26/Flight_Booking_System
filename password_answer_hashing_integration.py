@@ -1,3 +1,4 @@
+import os
 import string
 import json
 import hashlib
@@ -6,11 +7,12 @@ from fastapi.middleware.cors import CORSMiddleware
 
 router = APIRouter(tags=["STEP 0: SECURITY AND ADMIN"])
 
-
+BASE_FOLDER = os.path.dirname(os.path.abspath(__file__))
+USERDATA_PATH = os.path.join(BASE_FOLDER, "userdata.json")
 
 # Simulating data load for the example context
 try:
-    with open('userdata.json', 'r') as file:
+    with open(USERDATA_PATH, 'r') as file:
         userdata = json.load(file)
 except FileNotFoundError:
     userdata = []
@@ -49,7 +51,7 @@ class UserCredentials:
         return self.security_answer == self.hash_text(formatted_answer)
 
 
-@router.post("/signup")
+@router.post("/signup", status_code=status.HTTP_201_CREATED)
 def signup(
     create_username: str, 
     create_password: str, 
@@ -94,7 +96,7 @@ def signup(
     }
     
     userdata.append(user)
-    with open('userdata.json', 'w') as file:
+    with open(USERDATA_PATH, 'w') as file:
         json.dump(userdata, file, indent=4)
         
     return {"message": "User successfully registered with hashed credentials!"}
@@ -177,7 +179,7 @@ def reset_password(username: str, security_answer: str, new_password: str, rewri
                 
             # Update password with new hash in storage
             item["password"] = UserCredentials.hash_text(new_password)
-            with open('userdata.json', 'w') as file:
+            with open(USERDATA_PATH, 'w') as file:
                 json.dump(userdata, file, indent=4)
                 
             return {"message": "Password successfully reset!"}

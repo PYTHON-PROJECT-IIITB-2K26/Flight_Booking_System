@@ -1789,7 +1789,8 @@ def render_admin_dashboard() -> None:
                     as_admin=True,
                 )
                 if ok:
-                    st.success(res.get("message", "Flight deleted."))
+                    msg = res.get("message", "Flight deleted.") if isinstance(res, dict) else "Flight deleted."
+                    st.success(msg)
                     st.rerun()
                 else:
                     st.error(res)

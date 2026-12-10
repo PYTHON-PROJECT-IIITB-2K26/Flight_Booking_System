@@ -1,4 +1,6 @@
 from contextlib import asynccontextmanager
+import json
+from pathlib import Path
 import secrets
 from typing import Dict, Optional
 
@@ -27,11 +29,27 @@ from cancellation_API import router as cancellation_router
 ADMIN_CREDENTIALS: Dict[str, str] = {"admin_id": "", "access_key": ""}
 
 
+EPHEMERAL_ADMIN_FILE = Path(__file__).resolve().parent / ".admin_ephemeral.json"
+
+
 def _generate_admin_credentials() -> Dict[str, str]:
     admin_id = f"ADM-{secrets.token_hex(3).upper()}"
     access_key = secrets.token_hex(8).upper()
     ADMIN_CREDENTIALS["admin_id"] = admin_id
     ADMIN_CREDENTIALS["access_key"] = access_key
+    try:
+        EPHEMERAL_ADMIN_FILE.write_text(
+            json.dumps(
+                {
+                    "admin_id": admin_id,
+                    "access_key": access_key,
+                },
+                indent=4,
+            ),
+            encoding="utf-8",
+        )
+    except OSError:
+        pass
     return ADMIN_CREDENTIALS
 
 
@@ -72,13 +90,19 @@ def _is_valid_admin(admin_id: Optional[str], access_key: Optional[str]) -> bool:
 def verify_admin_credentials(
     x_admin_id: Optional[str] = Header(default=None, alias="X-Admin-ID"),
     x_admin_key: Optional[str] = Header(default=None, alias="X-Admin-Key"),
+    x_member_username: Optional[str] = Header(default=None, alias="X-Member-Username"),
 ) -> Dict[str, str]:
-    if not _is_valid_admin(x_admin_id, x_admin_key):
+    if _is_valid_admin(x_admin_id, x_admin_key):
+        return {"admin_id": x_admin_id, "role": "admin"}
+    if not x_admin_id and not x_admin_key and x_member_username and x_member_username.strip():
         raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid or missing Admin ID / Access Key.",
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Administrator access required. Passenger accounts cannot access admin endpoints.",
         )
-    return {"admin_id": x_admin_id, "role": "admin"}
+    raise HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="Invalid or missing Admin ID / Access Key.",
+    )
 
 
 @app.middleware("http")

@@ -80808,7 +80808,9 @@
             "available_seats_economy": 153,
             "available_seats_business": 11,
             "booked_seats_economy": [],
-            "booked_seats_business": []
+            "booked_seats_business": [],
+            "total_seats_economy": 153,
+            "total_seats_business": 11
         },
         "FLIGHT-002": {
             "available_seats_economy": 119,

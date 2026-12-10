@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, Query, status
+from fastapi import APIRouter, HTTPException, Query, Response, status
 import json
 import os
 from typing import Any, Dict, Optional
@@ -143,7 +143,7 @@ def add_flight(flight: FlightModel):
     for key, existing_flight in flights_db.items():
         if str(existing_flight.get("flight_id", "")).strip().lower() == flight_id_clean.lower():
             raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
+                status_code=status.HTTP_409_CONFLICT,
                 detail=f"Flight ID '{flight.flight_id}' already exists",
             )
 
@@ -173,7 +173,7 @@ def add_flight(flight: FlightModel):
     }
 
 
-@router.delete("/flights/{flight_id}", summary="Delete an existing flight")
+@router.delete("/flights/{flight_id}", summary="Delete an existing flight", status_code=status.HTTP_204_NO_CONTENT)
 def delete_flight(flight_id: str):
     flight_id_clean = flight_id.strip()
     flights_db = load_flight_database()
@@ -202,7 +202,7 @@ def delete_flight(flight_id: str):
                 del flight_seats[fid]
     save_seat_availability(seats_db)
 
-    return {"message": f"Flight {flight_id_clean} deleted successfully"}
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @router.patch("/flights/{flight_id}", summary="Change specific flight details")

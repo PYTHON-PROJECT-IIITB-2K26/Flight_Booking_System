@@ -217,6 +217,9 @@ router = APIRouter(tags=["Cancellation"])
 
 
 
+from passenger_module import require_passenger
+
+
 @router.post(
     "/passenger/bookings/{booking_id}/cancel",
     summary="Cancel one or multiple tickets"
@@ -224,10 +227,16 @@ router = APIRouter(tags=["Cancellation"])
 def cancel_tickets(
     booking_id: str,
     request: TicketCancellationInput,
+    account: Dict[str, Any] = Depends(require_passenger),
 ):
     # 1. Find booking and verify ownership
     bookings, booking = find_booking(booking_id)
     username = booking.get("username", "")
+    if normalize(username) != normalize(account.get("username", "")):
+        raise HTTPException(
+            status_code=403,
+            detail="You can only cancel bookings belonging to your account.",
+        )
 
     # 2. Allow cancellation only for confirmed bookings
     if booking.get("status") not in {

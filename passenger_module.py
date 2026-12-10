@@ -1070,6 +1070,11 @@ def save_passenger_details(
 ):
     flight_id = request_body.flight_id.strip().upper()
     flight_record = _find_flight_record(flight_id)
+    if not flight_record:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Flight '{flight_id}' not found.",
+        )
 
     with FILE_LOCK:
         records, selection = _find_matching_selection(flight_id, account["username"])
